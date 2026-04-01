@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top 100 GitHub Repositories — Developer Arsenal</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:#0a0a0f;color:#e0e0e0;padding:24px;line-height:1.5}
+h1{font-size:28px;color:#fff;margin-bottom:4px;letter-spacing:-0.5px}
+.subtitle{color:#888;font-size:14px;margin-bottom:32px}
+h2{font-size:20px;color:#00bfff;margin:32px 0 16px;padding-bottom:8px;border-bottom:1px solid #1a2a3a}
+h3{font-size:15px;color:#87ceeb;margin:20px 0 10px;text-transform:uppercase;letter-spacing:1px}
+.grid{display:grid;gap:8px;margin-bottom:16px}
+.g2{grid-template-columns:repeat(auto-fill,minmax(580px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+.card{background:#111119;border:1px solid #1e1e2e;border-radius:8px;padding:12px 16px;transition:border-color .2s}
+.card:hover{border-color:#00bfff33}
+.card-header{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.repo-link{font-family:'Fira Code','Cascadia Code',monospace;font-size:13px;color:#00bfff;text-decoration:none;background:#00bfff11;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.repo-link:hover{background:#00bfff33;text-decoration:underline}
+.stars{font-size:10px;padding:2px 6px;border-radius:3px;font-weight:600;background:#f1c40f22;color:#f1c40f;white-space:nowrap}
+.badge{font-size:10px;padding:2px 6px;border-radius:3px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.b-tool{background:#00bfff22;color:#00bfff}
+.b-ai{background:#e67e2222;color:#e67e22}
+.b-front{background:#2ecc7122;color:#2ecc71}
+.b-back{background:#9b59b622;color:#b07ee8}
+.b-ops{background:#e74c3c22;color:#e74c3c}
+.b-data{background:#1abc9c22;color:#1abc9c}
+.b-sec{background:#ff6b6b22;color:#ff6b6b}
+.b-mobile{background:#3498db22;color:#3498db}
+.b-design{background:#a29bfe22;color:#a29bfe}
+.b-saas{background:#e91e6322;color:#e91e63}
+.desc{font-size:13px;color:#aaa;margin-bottom:4px}
+.use-case{font-size:12px;color:#666;font-style:italic}
+.why{font-size:12px;color:#4a7a5a;margin-top:4px}
+.section-note{font-size:13px;color:#666;margin-bottom:12px;padding:8px 12px;background:#111;border-left:3px solid #00bfff33;border-radius:0 4px 4px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.toc a{color:#00bfff;font-size:13px;text-decoration:none;padding:4px 10px;background:#00bfff11;border-radius:4px;border:1px solid #00bfff22}
+.toc a:hover{background:#00bfff22}
+.divider{height:1px;background:linear-gradient(90deg,transparent,#1a2a3a,transparent);margin:40px 0}
+.stat-bar{display:flex;gap:16px;margin:16px 0;flex-wrap:wrap}
+.stat{background:#111119;border:1px solid #1e1e2e;border-radius:8px;padding:12px 20px;text-align:center;flex:1;min-width:140px}
+.stat-num{font-size:24px;color:#00bfff;font-weight:700}
+.stat-label{font-size:11px;color:#666;text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+.footer{text-align:center;color:#444;font-size:12px;margin-top:48px;padding-top:24px;border-top:1px solid #1a1a2a}
+@media(max-width:700px){.g2,.g3{grid-template-columns:1fr}.stat-bar{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<h1>Top 100 GitHub Repositories — Developer Arsenal</h1>
+<p class="subtitle">Curated collection of the most impactful open-source repos across 10 categories &mdash; April 2026</p>
+
+<div class="stat-bar">
+<div class="stat"><div class="stat-num">100</div><div class="stat-label">Repositories</div></div>
+<div class="stat"><div class="stat-num">10</div><div class="stat-label">Categories</div></div>
+<div class="stat"><div class="stat-num">15M+</div><div class="stat-label">Combined Stars</div></div>
+<div class="stat"><div class="stat-num">2026</div><div class="stat-label">Last Updated</div></div>
+</div>
+
+<div class="toc">
+<a href="#tools">Developer Tools</a>
+<a href="#ai">AI / ML</a>
+<a href="#frontend">Frontend & UI</a>
+<a href="#backend">Backend & APIs</a>
+<a href="#devops">DevOps</a>
+<a href="#data">Data & DBs</a>
+<a href="#security">Security</a>
+<a href="#mobile">Mobile</a>
+<a href="#design">Design & Creative</a>
+<a href="#saas">SaaS & Business</a>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="tools">1. Developer Tools & Productivity</h2>
+<p class="section-note">Essential tools for faster development workflows, editor tooling, and automation.</p>
+
+<div class="grid g2">
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/microsoft/vscode" target="_blank">microsoft/vscode</a><span class="stars">172k+</span><span class="badge b-tool">Editor</span></div>
+<div class="desc">Free, open-source code editor with extensions, debugging, Git integration, and IntelliSense.</div>
+<div class="use-case">Use case: Primary code editor for any language or framework.</div>
+<div class="why">Why: Industry-standard editor. Extensions ecosystem covers every dev need.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/ohmyzsh/ohmyzsh" target="_blank">ohmyzsh/ohmyzsh</a><span class="stars">186k+</span><span class="badge b-tool">Shell</span></div>
+<div class="desc">Framework for managing Zsh configuration with 300+ plugins and 150+ themes.</div>
+<div class="use-case">Use case: Supercharge your terminal with aliases, completions, and productivity plugins.</div>
+<div class="why">Why: Instant terminal productivity boost. Used by millions of developers daily.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/vitejs/vite" target="_blank">vitejs/vite</a><span class="stars">79k+</span><span class="badge b-tool">Build</span></div>
+<div class="desc">Next-generation frontend build tool with instant HMR and lightning-fast cold starts.</div>
+<div class="use-case">Use case: Replace Webpack for modern JS/TS projects. Works with React, Vue, Svelte.</div>
+<div class="why">Why: 10-100x faster than Webpack. The default build tool for new projects in 2026.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/oven-sh/bun" target="_blank">oven-sh/bun</a><span class="stars">88k+</span><span class="badge b-tool">Runtime</span></div>
+<div class="desc">All-in-one JavaScript runtime, bundler, transpiler, and package manager. Blazing fast.</div>
+<div class="use-case">Use case: Drop-in replacement for Node.js with 3x faster installs and native TypeScript.</div>
+<div class="why">Why: Fastest JS runtime. Eliminates need for separate bundler/transpiler toolchain.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/denoland/deno" target="_blank">denoland/deno</a><span class="stars">101k+</span><span class="badge b-tool">Runtime</span></div>
+<div class="desc">Secure JavaScript/TypeScript runtime with built-in linter, formatter, and test runner.</div>
+<div class="use-case">Use case: Security-first serverless/edge functions. Native TypeScript, no node_modules.</div>
+<div class="why">Why: Created by Node.js founder to fix Node's design mistakes. Built-in security model.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/puppeteer/puppeteer" target="_blank">puppeteer/puppeteer</a><span class="stars">90k+</span><span class="badge b-tool">Automation</span></div>
+<div class="desc">Headless Chrome/Chromium browser automation for testing, scraping, and PDF generation.</div>
+<div class="use-case">Use case: Automated browser testing, screenshot capture, web scraping at scale.</div>
+<div class="why">Why: Google-maintained. Most mature browser automation library available.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/microsoft/playwright" target="_blank">microsoft/playwright</a><span class="stars">83k+</span><span class="badge b-tool">Testing</span></div>
+<div class="desc">Cross-browser end-to-end testing for Chromium, Firefox, and WebKit with auto-waiting.</div>
+<div class="use-case">Use case: Reliable E2E tests across all major browsers with codegen and trace viewer.</div>
+<div class="why">Why: Surpassed Cypress in adoption. Superior multi-browser support and reliability.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/hoppscotch/hoppscotch" target="_blank">hoppscotch/hoppscotch</a><span class="stars">71k+</span><span class="badge b-tool">API</span></div>
+<div class="desc">Open-source API development ecosystem. REST, GraphQL, WebSocket, SSE testing.</div>
+<div class="use-case">Use case: Free Postman alternative that runs in the browser. No install needed.</div>
+<div class="why">Why: Lightweight, fast, and privacy-friendly. Perfect for quick API testing.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/n8n-io/n8n" target="_blank">n8n-io/n8n</a><span class="stars">150k+</span><span class="badge b-tool">Automation</span></div>
+<div class="desc">Fair-code workflow automation platform. 400+ integrations with visual node editor.</div>
+<div class="use-case">Use case: Connect APIs, automate repetitive tasks, build AI agent workflows visually.</div>
+<div class="why">Why: Self-hostable Zapier alternative. Exploded in popularity with AI workflow support.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/axios/axios" target="_blank">axios/axios</a><span class="stars">109k+</span><span class="badge b-tool">HTTP</span></div>
+<div class="desc">Promise-based HTTP client for browser and Node.js with interceptors and transforms.</div>
+<div class="use-case">Use case: Make HTTP requests with automatic JSON handling, retries, and error handling.</div>
+<div class="why">Why: Battle-tested in millions of projects. Cleaner API than native fetch for complex cases.</div>
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="ai">2. AI / ML Frameworks & Tools</h2>
+<p class="section-note">The fastest-growing category on GitHub. Build, deploy, and interact with AI models.</p>
+
+<div class="grid g2">
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/tensorflow/tensorflow" target="_blank">tensorflow/tensorflow</a><span class="stars">194k+</span><span class="badge b-ai">ML</span></div>
+<div class="desc">Google's open-source ML framework for training and deploying deep learning models at scale.</div>
+<div class="use-case">Use case: Production ML pipelines, computer vision, NLP, recommendation systems.</div>
+<div class="why">Why: Industry standard for production ML. Massive ecosystem with TFLite, TF Serving, TFX.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/pytorch/pytorch" target="_blank">pytorch/pytorch</a><span class="stars">88k+</span><span class="badge b-ai">ML</span></div>
+<div class="desc">Meta's deep learning framework with dynamic computation graphs and GPU acceleration.</div>
+<div class="use-case">Use case: Research, prototyping, and training neural networks. Preferred in academia.</div>
+<div class="why">Why: More intuitive than TensorFlow. Powers most cutting-edge AI research papers.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/langchain-ai/langchain" target="_blank">langchain-ai/langchain</a><span class="stars">132k+</span><span class="badge b-ai">LLM</span></div>
+<div class="desc">Framework for building LLM-powered applications with chains, agents, memory, and retrieval.</div>
+<div class="use-case">Use case: Build AI agents, RAG pipelines, chatbots, and LLM-powered workflows.</div>
+<div class="why">Why: De facto standard for LLM app development. Connects to every major model provider.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/ollama/ollama" target="_blank">ollama/ollama</a><span class="stars">120k+</span><span class="badge b-ai">Local LLM</span></div>
+<div class="desc">Run LLMs locally with a single command. Supports Llama, Mistral, Gemma, DeepSeek, and more.</div>
+<div class="use-case">Use case: Private, offline AI inference. No data leaves your machine.</div>
+<div class="why">Why: Simplest way to run open-source models locally. Essential for privacy-first AI.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/open-webui/open-webui" target="_blank">open-webui/open-webui</a><span class="stars">129k+</span><span class="badge b-ai">UI</span></div>
+<div class="desc">Self-hosted ChatGPT-style interface for Ollama and OpenAI-compatible APIs. Fully offline.</div>
+<div class="use-case">Use case: Build a private ChatGPT with local models, RAG, web search, and tools.</div>
+<div class="why">Why: 282M+ downloads. Best self-hosted AI chat UI with plugin ecosystem.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/huggingface/transformers" target="_blank">huggingface/transformers</a><span class="stars">142k+</span><span class="badge b-ai">NLP</span></div>
+<div class="desc">State-of-the-art ML library with 400K+ pretrained models for NLP, vision, and audio.</div>
+<div class="use-case">Use case: Fine-tune and deploy any transformer model in 3 lines of code.</div>
+<div class="why">Why: The npm of AI models. Hub hosts models from every major lab (OpenAI, Meta, Google).</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/comfyanonymous/ComfyUI" target="_blank">comfyanonymous/ComfyUI</a><span class="stars">107k+</span><span class="badge b-ai">Image Gen</span></div>
+<div class="desc">Node-based UI for Stable Diffusion with modular workflow graphs. GPU/CPU support.</div>
+<div class="use-case">Use case: Advanced image generation workflows with ControlNet, LoRA, inpainting.</div>
+<div class="why">Why: Most powerful Stable Diffusion frontend. Visual pipeline builder for complex workflows.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/logspace-ai/langflow" target="_blank">logspace-ai/langflow</a><span class="stars">114k+</span><span class="badge b-ai">Low-Code</span></div>
+<div class="desc">Visual builder for LLM applications. Drag-and-drop AI agent and RAG pipeline creation.</div>
+<div class="use-case">Use case: Build complex AI workflows without writing code. Export to Python.</div>
+<div class="why">Why: Fastest way to prototype LLM apps. Great for non-coders and rapid iteration.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/streamlit/streamlit" target="_blank">streamlit/streamlit</a><span class="stars">40k+</span><span class="badge b-ai">Data Apps</span></div>
+<div class="desc">Build interactive data apps in pure Python. No frontend experience needed.</div>
+<div class="use-case">Use case: ML dashboards, data exploration tools, internal tools, AI demos.</div>
+<div class="why">Why: From script to shareable web app in minutes. The fastest path for data scientists.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/AUTOMATIC1111/stable-diffusion-webui" target="_blank">AUTOMATIC1111/stable-diffusion-webui</a><span class="stars">148k+</span><span class="badge b-ai">Image Gen</span></div>
+<div class="desc">Feature-rich web UI for Stable Diffusion with extensions, img2img, and upscaling.</div>
+<div class="use-case">Use case: Local image generation with a simple browser interface and extension system.</div>
+<div class="why">Why: Pioneered accessible AI art generation. Massive extension ecosystem.</div>
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="frontend">3. Frontend Frameworks & UI</h2>
+<p class="section-note">Frameworks, component libraries, and styling tools for building modern web interfaces.</p>
+
+<div class="grid g2">
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/facebook/react" target="_blank">facebook/react</a><span class="stars">244k+</span><span class="badge b-front">Framework</span></div>
+<div class="desc">Declarative, component-based JavaScript library for building user interfaces.</div>
+<div class="use-case">Use case: SPAs, complex UIs, dashboards, web apps of any scale.</div>
+<div class="why">Why: Largest ecosystem, most job demand, powers Meta, Netflix, Airbnb, and more.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/vercel/next.js" target="_blank">vercel/next.js</a><span class="stars">132k+</span><span class="badge b-front">Framework</span></div>
+<div class="desc">React framework with SSR, SSG, API routes, middleware, and edge runtime support.</div>
+<div class="use-case">Use case: Production React apps with SEO, performance, and full-stack capabilities.</div>
+<div class="why">Why: The Rails of React. Server components, app router, and Vercel deployment built in.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/vuejs/core" target="_blank">vuejs/core</a><span class="stars">210k+</span><span class="badge b-front">Framework</span></div>
+<div class="desc">Progressive JavaScript framework for building UIs. Incrementally adoptable architecture.</div>
+<div class="use-case">Use case: SPAs with gentle learning curve. Great for teams migrating from jQuery.</div>
+<div class="why">Why: Easiest onboarding of the big 3. Composition API rivals React hooks in power.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/sveltejs/svelte" target="_blank">sveltejs/svelte</a><span class="stars">82k+</span><span class="badge b-front">Framework</span></div>
+<div class="desc">Compile-time framework that produces minimal, highly optimized vanilla JavaScript.</div>
+<div class="use-case">Use case: Performance-critical UIs with less boilerplate. SvelteKit for full-stack.</div>
+<div class="why">Why: No virtual DOM = smaller bundles and faster runtime. Most loved framework in surveys.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/shadcn-ui/ui" target="_blank">shadcn-ui/ui</a><span class="stars">94k+</span><span class="badge b-front">Components</span></div>
+<div class="desc">Beautifully designed, copy-paste components built on Radix UI and Tailwind CSS.</div>
+<div class="use-case">Use case: Rapid UI development with accessible, customizable components you own.</div>
+<div class="why">Why: Not a library you install -- you own the code. The hottest UI toolkit in 2024-2026.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/tailwindlabs/tailwindcss" target="_blank">tailwindlabs/tailwindcss</a><span class="stars">86k+</span><span class="badge b-front">CSS</span></div>
+<div class="desc">Utility-first CSS framework for rapidly building custom designs without leaving HTML.</div>
+<div class="use-case">Use case: Every web project. Replace traditional CSS with composable utility classes.</div>
+<div class="why">Why: Changed how we write CSS. v4 is even faster. Pairs perfectly with shadcn/ui.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/mui/material-ui" target="_blank">mui/material-ui</a><span class="stars">98k+</span><span class="badge b-front">Components</span></div>
+<div class="desc">Comprehensive React component library implementing Google's Material Design system.</div>
+<div class="use-case">Use case: Enterprise dashboards, admin panels, data-heavy applications.</div>
+<div class="why">Why: Most mature React component library. 50+ production-ready components.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/ant-design/ant-design" target="_blank">ant-design/ant-design</a><span class="stars">94k+</span><span class="badge b-front">Components</span></div>
+<div class="desc">Enterprise-class UI design language and React component library by Alibaba.</div>
+<div class="use-case">Use case: Complex enterprise apps with tables, forms, charts, and data entry.</div>
+<div class="why">Why: Best table/form components available. Powers Alibaba's entire product suite.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/storybookjs/storybook" target="_blank">storybookjs/storybook</a><span class="stars">89k+</span><span class="badge b-front">Dev Tool</span></div>
+<div class="desc">UI component workshop for building, testing, and documenting components in isolation.</div>
+<div class="use-case">Use case: Component development, visual testing, design system documentation.</div>
+<div class="why">Why: Standard tool for component-driven development. Works with React, Vue, Angular, Svelte.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/pmndrs/zustand" target="_blank">pmndrs/zustand</a><span class="stars">52k+</span><span class="badge b-front">State</span></div>
+<div class="desc">Small, fast, and scalable state management for React. No boilerplate, no providers.</div>
+<div class="use-case">Use case: Replace Redux/Context for simpler, more performant React state management.</div>
+<div class="why">Why: 1kb bundle. Simpler than Redux, more capable than Context. Most adopted new state lib.</div>
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="backend">4. Backend & APIs</h2>
+<p class="section-note">Server frameworks, API tools, and backend infrastructure for building robust services.</p>
+
+<div class="grid g2">
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/expressjs/express" target="_blank">expressjs/express</a><span class="stars">66k+</span><span class="badge b-back">Node.js</span></div>
+<div class="desc">Fast, unopinionated, minimalist web framework for Node.js. The OG backend framework.</div>
+<div class="use-case">Use case: REST APIs, middleware-based server apps, microservices.</div>
+<div class="why">Why: 43M+ weekly npm downloads. v5 finally shipped. Still the most-used Node framework.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/nestjs/nest" target="_blank">nestjs/nest</a><span class="stars">74k+</span><span class="badge b-back">TypeScript</span></div>
+<div class="desc">Progressive Node.js framework with decorators, DI, modules, and enterprise patterns.</div>
+<div class="use-case">Use case: Large-scale TypeScript backends with clean architecture and microservices.</div>
+<div class="why">Why: Angular-inspired structure for backend. Best choice for enterprise TypeScript APIs.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/fastapi/fastapi" target="_blank">fastapi/fastapi</a><span class="stars">84k+</span><span class="badge b-back">Python</span></div>
+<div class="desc">Modern Python web framework with automatic OpenAPI docs, type hints, and async support.</div>
+<div class="use-case">Use case: High-performance Python APIs, ML model serving, async microservices.</div>
+<div class="why">Why: Surpassed Flask in downloads. Fastest Python framework with auto-generated API docs.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/honojs/hono" target="_blank">honojs/hono</a><span class="stars">24k+</span><span class="badge b-back">Edge</span></div>
+<div class="desc">Ultrafast web framework for Cloudflare Workers, Deno, Bun, and Node.js. Zero dependencies.</div>
+<div class="use-case">Use case: Edge-first APIs, serverless functions, lightweight microservices.</div>
+<div class="why">Why: Fastest routing. Runs everywhere (Workers, Deno, Bun, Node). The new Express for edge.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/trpc/trpc" target="_blank">trpc/trpc</a><span class="stars">36k+</span><span class="badge b-back">TypeScript</span></div>
+<div class="desc">End-to-end typesafe APIs without code generation. Full-stack TypeScript type inference.</div>
+<div class="use-case">Use case: TypeScript monorepos where frontend and backend share types automatically.</div>
+<div class="why">Why: Eliminates API contract drift. Change a backend type, frontend gets instant type errors.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/gin-gonic/gin" target="_blank">gin-gonic/gin</a><span class="stars">82k+</span><span class="badge b-back">Go</span></div>
+<div class="desc">High-performance HTTP web framework for Go with a martini-like API and middleware support.</div>
+<div class="use-case">Use case: High-throughput REST APIs, microservices, and backend systems in Go.</div>
+<div class="why">Why: Most popular Go web framework. 40x faster than Node.js for raw HTTP throughput.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/django/django" target="_blank">django/django</a><span class="stars">83k+</span><span class="badge b-back">Python</span></div>
+<div class="desc">High-level Python web framework with ORM, admin panel, auth, and batteries included.</div>
+<div class="use-case">Use case: Full-stack web apps, CMSs, e-commerce, and admin-heavy applications.</div>
+<div class="why">Why: "The web framework for perfectionists with deadlines." 20 years of battle-tested stability.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/elysiajs/elysia" target="_blank">elysiajs/elysia</a><span class="stars">12k+</span><span class="badge b-back">Bun</span></div>
+<div class="desc">Ergonomic web framework for Bun with end-to-end type safety and OpenAPI generation.</div>
+<div class="use-case">Use case: Bun-native APIs with tRPC-like type safety and Swagger docs out of the box.</div>
+<div class="why">Why: Built specifically for Bun. Fastest TypeScript framework when paired with Bun runtime.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/pallets/flask" target="_blank">pallets/flask</a><span class="stars">69k+</span><span class="badge b-back">Python</span></div>
+<div class="desc">Lightweight Python web framework with Jinja templating and Werkzeug WSGI toolkit.</div>
+<div class="use-case">Use case: Simple APIs, prototypes, microservices, and small-to-medium web apps.</div>
+<div class="why">Why: Simplest Python web framework. Perfect for learning and rapid prototyping.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/graphql/graphql-spec" target="_blank">graphql/graphql-spec</a><span class="stars">14k+</span><span class="badge b-back">Spec</span></div>
+<div class="desc">Official GraphQL specification. Query language for APIs with type system and introspection.</div>
+<div class="use-case">Use case: Complex APIs where clients need flexible data fetching (mobile, dashboards).</div>
+<div class="why">Why: Eliminates over/under-fetching. Self-documenting API with powerful dev tools.</div>
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="devops">5. DevOps & Infrastructure</h2>
+<p class="section-note">Container orchestration, CI/CD, infrastructure-as-code, and deployment tools.</p>
+
+<div class="grid g2">
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/kubernetes/kubernetes" target="_blank">kubernetes/kubernetes</a><span class="stars">114k+</span><span class="badge b-ops">Orchestration</span></div>
+<div class="desc">Production-grade container orchestration for automating deployment, scaling, and management.</div>
+<div class="use-case">Use case: Run containerized apps at scale with auto-scaling, rolling updates, self-healing.</div>
+<div class="why">Why: Industry standard for container orchestration. Every cloud provider supports it natively.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/moby/moby" target="_blank">moby/moby</a><span class="stars">69k+</span><span class="badge b-ops">Containers</span></div>
+<div class="desc">The open-source container engine behind Docker. Build, ship, and run applications anywhere.</div>
+<div class="use-case">Use case: Containerize any application for consistent dev/staging/production environments.</div>
+<div class="why">Why: Revolutionized software deployment. Foundation of modern DevOps practices.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/hashicorp/terraform" target="_blank">hashicorp/terraform</a><span class="stars">44k+</span><span class="badge b-ops">IaC</span></div>
+<div class="desc">Infrastructure as Code tool for provisioning cloud resources with declarative HCL configs.</div>
+<div class="use-case">Use case: Define AWS/GCP/Azure infrastructure in code. Version-controlled cloud setup.</div>
+<div class="why">Why: Most widely adopted IaC tool. Supports every major cloud and 3000+ providers.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/ansible/ansible" target="_blank">ansible/ansible</a><span class="stars">64k+</span><span class="badge b-ops">Automation</span></div>
+<div class="desc">Agentless IT automation for configuration management, app deployment, and orchestration.</div>
+<div class="use-case">Use case: Server provisioning, configuration management, multi-tier deployments.</div>
+<div class="why">Why: No agent needed on target machines. YAML playbooks anyone can read and maintain.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/grafana/grafana" target="_blank">grafana/grafana</a><span class="stars">67k+</span><span class="badge b-ops">Monitoring</span></div>
+<div class="desc">Open observability platform for metrics, logs, and traces visualization and alerting.</div>
+<div class="use-case">Use case: Dashboards for Prometheus, CloudWatch, Elasticsearch, and 150+ data sources.</div>
+<div class="why">Why: The standard for infrastructure monitoring dashboards. Beautiful, extensible, and free.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/prometheus/prometheus" target="_blank">prometheus/prometheus</a><span class="stars">57k+</span><span class="badge b-ops">Monitoring</span></div>
+<div class="desc">Time-series monitoring and alerting system with PromQL query language.</div>
+<div class="use-case">Use case: Collect and query metrics from services, containers, and infrastructure.</div>
+<div class="why">Why: CNCF graduated project. De facto standard for Kubernetes monitoring.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/argoproj/argo-cd" target="_blank">argoproj/argo-cd</a><span class="stars">19k+</span><span class="badge b-ops">GitOps</span></div>
+<div class="desc">Declarative GitOps continuous delivery tool for Kubernetes applications.</div>
+<div class="use-case">Use case: Git-driven Kubernetes deployments with auto-sync and drift detection.</div>
+<div class="why">Why: Leading GitOps tool. Your Git repo becomes the single source of truth for k8s state.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/coollabsio/coolify" target="_blank">coollabsio/coolify</a><span class="stars">40k+</span><span class="badge b-ops">PaaS</span></div>
+<div class="desc">Self-hosted Heroku/Netlify/Vercel alternative. Deploy anything on your own server.</div>
+<div class="use-case">Use case: Self-hosted deployment platform for apps, databases, and services.</div>
+<div class="why">Why: Own your infrastructure without cloud lock-in. One-click deploys from Git.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/localstack/localstack" target="_blank">localstack/localstack</a><span class="stars">58k+</span><span class="badge b-ops">Cloud</span></div>
+<div class="desc">Fully functional AWS cloud stack emulator running locally. S3, Lambda, DynamoDB, and more.</div>
+<div class="use-case">Use case: Develop and test AWS services offline without paying for cloud resources.</div>
+<div class="why">Why: Test Lambda, S3, SQS locally. Saves thousands in AWS dev environment costs.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/traefik/traefik" target="_blank">traefik/traefik</a><span class="stars">53k+</span><span class="badge b-ops">Proxy</span></div>
+<div class="desc">Cloud-native reverse proxy and load balancer with automatic HTTPS and service discovery.</div>
+<div class="use-case">Use case: Route traffic to containers with auto-discovery, SSL certs, and middleware.</div>
+<div class="why">Why: Automatic configuration from Docker/K8s labels. Zero-config HTTPS with Let's Encrypt.</div>
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="data">6. Data & Databases</h2>
+<p class="section-note">Database tools, ORMs, BaaS platforms, and data processing frameworks.</p>
+
+<div class="grid g2">
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/supabase/supabase" target="_blank">supabase/supabase</a><span class="stars">100k+</span><span class="badge b-data">BaaS</span></div>
+<div class="desc">Open-source Firebase alternative built on Postgres. Auth, storage, realtime, edge functions.</div>
+<div class="use-case">Use case: Full backend for web/mobile apps without writing server code.</div>
+<div class="why">Why: Postgres-based (not NoSQL). SQL power with Firebase simplicity. Generous free tier.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/appwrite/appwrite" target="_blank">appwrite/appwrite</a><span class="stars">48k+</span><span class="badge b-data">BaaS</span></div>
+<div class="desc">Self-hosted backend platform with auth, databases, storage, functions, and messaging.</div>
+<div class="use-case">Use case: Self-hosted backend with SDKs for 15+ platforms including Flutter and React Native.</div>
+<div class="why">Why: Docker-based, runs anywhere. More self-hosting control than Supabase.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/pocketbase/pocketbase" target="_blank">pocketbase/pocketbase</a><span class="stars">45k+</span><span class="badge b-data">BaaS</span></div>
+<div class="desc">Open-source backend in a single executable. SQLite, auth, file storage, realtime subscriptions.</div>
+<div class="use-case">Use case: Lightweight backend for side projects, prototypes, and small apps.</div>
+<div class="why">Why: Single binary, zero dependencies. Deploy a full backend in under 5 minutes.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/prisma/prisma" target="_blank">prisma/prisma</a><span class="stars">42k+</span><span class="badge b-data">ORM</span></div>
+<div class="desc">Next-generation TypeScript ORM with auto-generated types, migrations, and Prisma Studio.</div>
+<div class="use-case">Use case: Type-safe database access in Node.js/TypeScript with auto-generated client.</div>
+<div class="why">Why: Best DX for database work in TypeScript. Schema-first with visual data browser.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/drizzle-team/drizzle-orm" target="_blank">drizzle-team/drizzle-orm</a><span class="stars">28k+</span><span class="badge b-data">ORM</span></div>
+<div class="desc">Lightweight TypeScript ORM with SQL-like syntax. Zero dependencies, serverless-ready.</div>
+<div class="use-case">Use case: Type-safe SQL in TypeScript. Ideal for serverless and edge environments.</div>
+<div class="why">Why: SQL-in-TypeScript approach. Lighter than Prisma, closer to raw SQL with full type safety.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/redis/redis" target="_blank">redis/redis</a><span class="stars">68k+</span><span class="badge b-data">Cache</span></div>
+<div class="desc">In-memory data store used as cache, message broker, and streaming engine.</div>
+<div class="use-case">Use case: Caching, session storage, real-time leaderboards, pub/sub messaging.</div>
+<div class="why">Why: Sub-millisecond latency. The go-to caching layer for any backend system.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/apache/superset" target="_blank">apache/superset</a><span class="stars">65k+</span><span class="badge b-data">BI</span></div>
+<div class="desc">Modern data exploration and visualization platform. Open-source Tableau/Looker alternative.</div>
+<div class="use-case">Use case: Business intelligence dashboards, SQL-based data exploration, chart building.</div>
+<div class="why">Why: Enterprise-grade BI tool that's free. Connect to any SQL database and visualize data.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/nocodb/nocodb" target="_blank">nocodb/nocodb</a><span class="stars">52k+</span><span class="badge b-data">No-Code</span></div>
+<div class="desc">Open-source Airtable alternative. Turn any database into a smart spreadsheet interface.</div>
+<div class="use-case">Use case: No-code database management, project tracking, CRM, inventory management.</div>
+<div class="why">Why: Connect to existing databases and get an Airtable-like UI instantly. Self-hostable.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/ClickHouse/ClickHouse" target="_blank">ClickHouse/ClickHouse</a><span class="stars">40k+</span><span class="badge b-data">Analytics</span></div>
+<div class="desc">Column-oriented database for real-time analytics. Process billions of rows per second.</div>
+<div class="use-case">Use case: Real-time analytics, log analysis, time-series data at massive scale.</div>
+<div class="why">Why: 100-1000x faster than traditional databases for analytical queries. Used by Cloudflare, Uber.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/mindsdb/mindsdb" target="_blank">mindsdb/mindsdb</a><span class="stars">28k+</span><span class="badge b-data">AI + DB</span></div>
+<div class="desc">AI tables for databases. Add ML predictions to your data using standard SQL queries.</div>
+<div class="use-case">Use case: Add AI predictions to existing databases without ML infrastructure.</div>
+<div class="why">Why: Query AI models with SQL. No Python/ML knowledge needed for basic predictions.</div>
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="security">7. Security & Privacy</h2>
+<p class="section-note">Vulnerability scanning, secret management, authentication, and privacy-preserving tools.</p>
+
+<div class="grid g2">
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/aquasecurity/trivy" target="_blank">aquasecurity/trivy</a><span class="stars">25k+</span><span class="badge b-sec">Scanner</span></div>
+<div class="desc">All-in-one security scanner for containers, filesystems, git repos, and Kubernetes.</div>
+<div class="use-case">Use case: Find vulnerabilities, misconfigurations, secrets, and license issues in CI/CD.</div>
+<div class="why">Why: Most comprehensive open-source scanner. Single binary covers containers, IaC, and SBOM.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/gitleaks/gitleaks" target="_blank">gitleaks/gitleaks</a><span class="stars">19k+</span><span class="badge b-sec">Secrets</span></div>
+<div class="desc">Detect and prevent hardcoded secrets like passwords, API keys, and tokens in git repos.</div>
+<div class="use-case">Use case: Pre-commit hook and CI/CD check to catch leaked secrets before they ship.</div>
+<div class="why">Why: Fastest secret scanner. Catches AWS keys, tokens, passwords before they hit production.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/Infisical/infisical" target="_blank">Infisical/infisical</a><span class="stars">20k+</span><span class="badge b-sec">Secrets</span></div>
+<div class="desc">Open-source secret management platform. Sync secrets across teams, environments, and CI/CD.</div>
+<div class="use-case">Use case: Replace .env files with centralized, encrypted secret management.</div>
+<div class="why">Why: Better DX than Vault. SDKs, CLI, dashboard, and automatic rotation built in.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/sherlock-project/sherlock" target="_blank">sherlock-project/sherlock</a><span class="stars">62k+</span><span class="badge b-sec">OSINT</span></div>
+<div class="desc">Hunt down social media accounts by username across 400+ social networks.</div>
+<div class="use-case">Use case: OSINT investigations, username enumeration, digital footprint analysis.</div>
+<div class="why">Why: Most comprehensive username search tool. Essential for security researchers and PIs.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/crowdsecurity/crowdsec" target="_blank">crowdsecurity/crowdsec</a><span class="stars">10k+</span><span class="badge b-sec">IPS</span></div>
+<div class="desc">Collaborative intrusion prevention system. Analyze behavior, block threats, share intelligence.</div>
+<div class="use-case">Use case: Protect servers from brute force, DDoS, and scanning with community-sourced blocklists.</div>
+<div class="why">Why: Crowd-powered security. When one user blocks an IP, everyone benefits instantly.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/OWASP/CheatSheetSeries" target="_blank">OWASP/CheatSheetSeries</a><span class="stars">29k+</span><span class="badge b-sec">Knowledge</span></div>
+<div class="desc">Collection of high-value security cheat sheets for developers covering common vulnerabilities.</div>
+<div class="use-case">Use case: Reference guide for secure coding practices (XSS, CSRF, auth, encryption).</div>
+<div class="why">Why: Industry-standard security reference. Every developer should bookmark this.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/authelia/authelia" target="_blank">authelia/authelia</a><span class="stars">23k+</span><span class="badge b-sec">Auth</span></div>
+<div class="desc">Open-source authentication and authorization server with SSO, 2FA, and access control.</div>
+<div class="use-case">Use case: Add SSO portal, 2FA, and access policies to self-hosted services.</div>
+<div class="why">Why: Protect all your self-hosted apps behind a single auth layer. Replaces Okta for self-hosting.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/logseq/logseq" target="_blank">logseq/logseq</a><span class="stars">35k+</span><span class="badge b-sec">Privacy</span></div>
+<div class="desc">Privacy-first, open-source knowledge management and collaboration platform.</div>
+<div class="use-case">Use case: Local-first note-taking with graph view, block references, and Markdown/Org-mode.</div>
+<div class="why">Why: All data stays local. Best privacy-focused alternative to Notion/Obsidian for devs.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/bitwarden/clients" target="_blank">bitwarden/clients</a><span class="stars">12k+</span><span class="badge b-sec">Password</span></div>
+<div class="desc">Open-source password manager with cross-platform apps, browser extensions, and CLI.</div>
+<div class="use-case">Use case: Secure password management for individuals and teams. Self-hostable.</div>
+<div class="why">Why: Only major password manager that's fully open-source. Trusted by millions.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/chaitin/SafeLine" target="_blank">chaitin/SafeLine</a><span class="stars">21k+</span><span class="badge b-sec">WAF</span></div>
+<div class="desc">Self-hosted Web Application Firewall and reverse proxy to protect web apps from attacks.</div>
+<div class="use-case">Use case: Block SQL injection, XSS, and bot attacks in front of your web applications.</div>
+<div class="why">Why: Drop-in WAF protection. Easy Docker deployment with visual dashboard and threat analytics.</div>
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="mobile">8. Mobile Development</h2>
+<p class="section-note">Cross-platform frameworks, native tooling, and mobile-first development resources.</p>
+
+<div class="grid g2">
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/flutter/flutter" target="_blank">flutter/flutter</a><span class="stars">170k+</span><span class="badge b-mobile">Cross-Platform</span></div>
+<div class="desc">Google's UI toolkit for building natively compiled apps for mobile, web, and desktop from a single codebase.</div>
+<div class="use-case">Use case: Build beautiful, fast apps for iOS, Android, web, and desktop simultaneously.</div>
+<div class="why">Why: Highest GitHub stars in mobile. Custom rendering engine = pixel-perfect consistency.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/facebook/react-native" target="_blank">facebook/react-native</a><span class="stars">121k+</span><span class="badge b-mobile">Cross-Platform</span></div>
+<div class="desc">Build native mobile apps using React. Shares code between iOS, Android, and web.</div>
+<div class="use-case">Use case: Mobile apps for React developers. Share business logic with React web apps.</div>
+<div class="why">Why: Largest mobile dev ecosystem. React knowledge transfers directly. Used by Meta, Microsoft.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/expo/expo" target="_blank">expo/expo</a><span class="stars">38k+</span><span class="badge b-mobile">Toolchain</span></div>
+<div class="desc">Platform for making universal React apps. Build, deploy, and iterate on iOS, Android, and web.</div>
+<div class="use-case">Use case: React Native without the pain. Managed builds, OTA updates, push notifications.</div>
+<div class="why">Why: Eliminates React Native setup complexity. EAS Build/Submit handles app store deployment.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/tauri-apps/tauri" target="_blank">tauri-apps/tauri</a><span class="stars">90k+</span><span class="badge b-mobile">Desktop</span></div>
+<div class="desc">Build desktop apps with web frontends and Rust backends. 10x smaller than Electron.</div>
+<div class="use-case">Use case: Desktop apps that need native performance without Electron's memory overhead.</div>
+<div class="why">Why: 600KB vs 150MB Electron apps. Rust backend for security and speed. V2 adds mobile.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/ionic-team/capacitor" target="_blank">ionic-team/capacitor</a><span class="stars">13k+</span><span class="badge b-mobile">Hybrid</span></div>
+<div class="desc">Cross-platform native runtime for web apps. Access native device APIs from any web framework.</div>
+<div class="use-case">Use case: Turn any web app into a native iOS/Android app with native plugin access.</div>
+<div class="why">Why: Successor to Cordova. Use React/Vue/Angular skills to ship native mobile apps.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/nicklockwood/SwiftFormat" target="_blank">nicklockwood/SwiftFormat</a><span class="stars">8k+</span><span class="badge b-mobile">iOS</span></div>
+<div class="desc">Code formatter and linter for Swift. Enforces consistent code style across iOS projects.</div>
+<div class="use-case">Use case: Auto-format Swift code on save. Enforce team style guide in CI/CD.</div>
+<div class="why">Why: The Prettier of Swift. Essential for any serious iOS team.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/wix/Detox" target="_blank">wix/Detox</a><span class="stars">11k+</span><span class="badge b-mobile">Testing</span></div>
+<div class="desc">End-to-end testing framework for React Native and native mobile apps by Wix.</div>
+<div class="use-case">Use case: Automated UI testing for mobile apps on real devices and simulators.</div>
+<div class="why">Why: Tests on actual native components, not web views. Most reliable mobile E2E tool.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/KRTirtho/spotube" target="_blank">KRTirtho/spotube</a><span class="stars">45k+</span><span class="badge b-mobile">Music</span></div>
+<div class="desc">Open source Spotify client built with Flutter. Desktop and mobile, no premium needed.</div>
+<div class="use-case">Use case: Ad-free music streaming with YouTube Music and Spotify backends.</div>
+<div class="why">Why: Showcase of what Flutter can do. Production-quality cross-platform app.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/hiddify/hiddify-app" target="_blank">hiddify/hiddify-app</a><span class="stars">28k+</span><span class="badge b-mobile">Privacy</span></div>
+<div class="desc">Multi-platform proxy client with auto-proxy, VPN, and encrypted tunnel support.</div>
+<div class="use-case">Use case: Privacy-preserving mobile networking with automatic proxy configuration.</div>
+<div class="why">Why: Best open-source mobile VPN/proxy client. Supports Sing-box, TUIC, Hysteria.</div>
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="design">9. Design & Creative</h2>
+<p class="section-note">Creative coding, design systems, animation libraries, and visual tools.</p>
+
+<div class="grid g2">
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/mrdoob/three.js" target="_blank">mrdoob/three.js</a><span class="stars">104k+</span><span class="badge b-design">3D</span></div>
+<div class="desc">JavaScript 3D library using WebGL/WebGPU for creating 3D experiences in the browser.</div>
+<div class="use-case">Use case: 3D product viewers, games, data visualization, immersive web experiences.</div>
+<div class="why">Why: De facto standard for web 3D. Powers thousands of creative websites and apps.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/d3/d3" target="_blank">d3/d3</a><span class="stars">110k+</span><span class="badge b-design">Data Viz</span></div>
+<div class="desc">JavaScript library for data-driven document manipulation and dynamic, interactive visualizations.</div>
+<div class="use-case">Use case: Custom charts, maps, network graphs, and any bespoke data visualization.</div>
+<div class="why">Why: Most powerful viz library ever built. Total control over every pixel of your charts.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/excalidraw/excalidraw" target="_blank">excalidraw/excalidraw</a><span class="stars">96k+</span><span class="badge b-design">Whiteboard</span></div>
+<div class="desc">Virtual whiteboard for sketching hand-drawn diagrams. Collaborative and embeddable.</div>
+<div class="use-case">Use case: Architecture diagrams, wireframes, brainstorming, technical documentation.</div>
+<div class="why">Why: Beautiful hand-drawn aesthetic. Embeddable in your own apps. Real-time collaboration.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/airbnb/lottie-web" target="_blank">airbnb/lottie-web</a><span class="stars">31k+</span><span class="badge b-design">Animation</span></div>
+<div class="desc">Render After Effects animations natively on web, iOS, Android, and React Native.</div>
+<div class="use-case">Use case: Ship complex animations as tiny JSON files. Onboarding, micro-interactions, loading.</div>
+<div class="why">Why: Bridge between designers (After Effects) and developers. 10x smaller than GIFs.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/framer/motion" target="_blank">framer/motion</a><span class="stars">26k+</span><span class="badge b-design">Animation</span></div>
+<div class="desc">Production-ready React animation library with gesture support and layout animations.</div>
+<div class="use-case">Use case: Page transitions, gesture-driven UIs, shared layout animations in React.</div>
+<div class="why">Why: Best-in-class React animation DX. Declarative API that handles complex animations simply.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/penpot/penpot" target="_blank">penpot/penpot</a><span class="stars">36k+</span><span class="badge b-design">Design Tool</span></div>
+<div class="desc">Open-source design and prototyping platform. Self-hosted Figma alternative.</div>
+<div class="use-case">Use case: UI/UX design, prototyping, and developer handoff without vendor lock-in.</div>
+<div class="why">Why: Only serious open-source Figma competitor. SVG-based, web-native, self-hostable.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/google/fonts" target="_blank">google/fonts</a><span class="stars">18k+</span><span class="badge b-design">Typography</span></div>
+<div class="desc">Google Fonts catalog source files. 1,500+ font families free for commercial use.</div>
+<div class="use-case">Use case: Access font source files, contribute improvements, self-host Google Fonts.</div>
+<div class="why">Why: Powers typography on 50%+ of the web. Self-hosting improves privacy and performance.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/lucide-icons/lucide" target="_blank">lucide-icons/lucide</a><span class="stars">14k+</span><span class="badge b-design">Icons</span></div>
+<div class="desc">Beautiful, consistent open-source icon library. Fork of Feather Icons with 1,500+ icons.</div>
+<div class="use-case">Use case: Drop-in icon set for React, Vue, Svelte, and vanilla projects.</div>
+<div class="why">Why: Default icon library for shadcn/ui. Tree-shakeable, lightweight, and growing fast.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/pixijs/pixijs" target="_blank">pixijs/pixijs</a><span class="stars">45k+</span><span class="badge b-design">2D</span></div>
+<div class="desc">Fast 2D rendering engine using WebGL/WebGPU with Canvas fallback.</div>
+<div class="use-case">Use case: 2D games, interactive ads, data visualizations, creative coding.</div>
+<div class="why">Why: Fastest 2D renderer on the web. Powers games and creative projects at massive scale.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/rive-app/rive-react" target="_blank">rive-app/rive</a><span class="stars">4k+</span><span class="badge b-design">Animation</span></div>
+<div class="desc">Interactive animation tool and runtime for apps, games, and web. Real-time state machines.</div>
+<div class="use-case">Use case: Interactive animations with state machines, mesh deformations, and skeletal animation.</div>
+<div class="why">Why: Next-gen Lottie. State machines let animations respond to user input and app state.</div>
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="saas">10. Business & SaaS Starter Kits</h2>
+<p class="section-note">Boilerplates, templates, and full-stack kits for launching products faster.</p>
+
+<div class="grid g2">
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/calcom/cal.com" target="_blank">calcom/cal.com</a><span class="stars">36k+</span><span class="badge b-saas">Scheduling</span></div>
+<div class="desc">Open-source Calendly alternative. Scheduling infrastructure for businesses and developers.</div>
+<div class="use-case">Use case: Embed booking pages, manage availability, integrate with calendars and payments.</div>
+<div class="why">Why: Full-featured scheduling with white-labeling. Self-host or use cloud. Massive community.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/twentyhq/twenty" target="_blank">twentyhq/twenty</a><span class="stars">26k+</span><span class="badge b-saas">CRM</span></div>
+<div class="desc">Open-source CRM alternative to Salesforce. Modern, extensible, and developer-friendly.</div>
+<div class="use-case">Use case: Customer relationship management with custom objects, pipelines, and automations.</div>
+<div class="why">Why: Beautiful UI, GraphQL API, and custom objects. Modern CRM without the Salesforce tax.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/formbricks/formbricks" target="_blank">formbricks/formbricks</a><span class="stars">10k+</span><span class="badge b-saas">Surveys</span></div>
+<div class="desc">Open-source survey and experience management platform. In-app surveys, NPS, and feedback.</div>
+<div class="use-case">Use case: Collect user feedback, run NPS surveys, A/B test messaging in your app.</div>
+<div class="why">Why: Open-source Typeform + Hotjar. Target surveys based on user attributes and behavior.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/documenso/documenso" target="_blank">documenso/documenso</a><span class="stars">9k+</span><span class="badge b-saas">E-Sign</span></div>
+<div class="desc">Open-source DocuSign alternative. Digital document signing with templates and API.</div>
+<div class="use-case">Use case: Add document signing to your SaaS, contracts, agreements, and onboarding flows.</div>
+<div class="why">Why: Full e-signature platform you can self-host. API-first for embedding in your products.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/boxyhq/saas-starter-kit" target="_blank">boxyhq/saas-starter-kit</a><span class="stars">5k+</span><span class="badge b-saas">Boilerplate</span></div>
+<div class="desc">Enterprise SaaS starter kit with Next.js. SSO, RBAC, audit logs, multi-tenant, and Stripe.</div>
+<div class="use-case">Use case: Skip 3 months of boilerplate. Launch enterprise SaaS with auth, billing, teams.</div>
+<div class="why">Why: Most complete open-source SaaS kit. Enterprise features (SSO, audit logs) from day one.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/wasp-lang/open-saas" target="_blank">wasp-lang/open-saas</a><span class="stars">9k+</span><span class="badge b-saas">Boilerplate</span></div>
+<div class="desc">Free, open-source SaaS starter with React, Node.js, Prisma, Stripe, and OpenAI integration.</div>
+<div class="use-case">Use case: Launch a SaaS with auth, payments, admin dashboard, and AI features pre-built.</div>
+<div class="why">Why: Completely free (no $299 price tag). Includes Stripe, email, analytics, and blog out of the box.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/maybe-finance/maybe" target="_blank">maybe-finance/maybe</a><span class="stars">38k+</span><span class="badge b-saas">Finance</span></div>
+<div class="desc">Open-source personal finance and wealth management app. Track investments, net worth, budgets.</div>
+<div class="use-case">Use case: Self-hosted alternative to Mint/Copilot. Connect bank accounts, track everything.</div>
+<div class="why">Why: Beautiful UI, privacy-first. Originally a $1M+ funded startup, now fully open-sourced.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/dubinc/dub" target="_blank">dubinc/dub</a><span class="stars">20k+</span><span class="badge b-saas">Links</span></div>
+<div class="desc">Open-source link management infrastructure. Short links, analytics, and branded domains.</div>
+<div class="use-case">Use case: URL shortening, link analytics, QR codes, and branded short domains for your SaaS.</div>
+<div class="why">Why: Modern Bit.ly alternative with API. Built with Next.js, Prisma, and Vercel Edge.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/plausible/analytics" target="_blank">plausible/analytics</a><span class="stars">22k+</span><span class="badge b-saas">Analytics</span></div>
+<div class="desc">Privacy-friendly Google Analytics alternative. No cookies, GDPR compliant, lightweight.</div>
+<div class="use-case">Use case: Website analytics without cookie banners. Self-host or use cloud service.</div>
+<div class="why">Why: 1KB script vs 45KB for GA. No personal data collection. EU-hosted cloud option.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><a class="repo-link" href="https://github.com/appflowy-io/appflowy" target="_blank">appflowy-io/appflowy</a><span class="stars">62k+</span><span class="badge b-saas">Workspace</span></div>
+<div class="desc">Open-source Notion alternative. AI-powered workspace with docs, boards, and databases.</div>
+<div class="use-case">Use case: Team workspace for docs, project management, and knowledge base. Self-hostable.</div>
+<div class="why">Why: Data ownership + Notion-like UX. Built with Flutter and Rust for native performance.</div>
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+<div class="footer">
+<p>Compiled April 2026 &mdash; Star counts are approximate and change daily</p>
+<p style="margin-top:4px">Repos the user already owns locally have been excluded from this list</p>
+<p style="margin-top:8px;color:#333">Generated with Claude Code</p>
+</div>
+
+</body>
+</html>

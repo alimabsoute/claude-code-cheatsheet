@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code — Full Cheatsheet</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:#0a0a0f;color:#e0e0e0;padding:24px;line-height:1.5}
+h1{font-size:28px;color:#fff;margin-bottom:4px;letter-spacing:-0.5px}
+.subtitle{color:#888;font-size:14px;margin-bottom:32px}
+h2{font-size:20px;color:#00bfff;margin:32px 0 16px;padding-bottom:8px;border-bottom:1px solid #1a2a3a}
+h3{font-size:15px;color:#87ceeb;margin:20px 0 10px;text-transform:uppercase;letter-spacing:1px}
+.grid{display:grid;gap:8px;margin-bottom:16px}
+.g2{grid-template-columns:repeat(auto-fill,minmax(580px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+.card{background:#111119;border:1px solid #1e1e2e;border-radius:8px;padding:12px 16px;transition:border-color .2s}
+.card:hover{border-color:#00bfff33}
+.card-header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.cmd{font-family:'Fira Code','Cascadia Code',monospace;font-size:13px;color:#00bfff;background:#00bfff11;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.badge{font-size:10px;padding:2px 6px;border-radius:3px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.b-core{background:#00bfff22;color:#00bfff}
+.b-gsd{background:#9b59b622;color:#b07ee8}
+.b-ai{background:#e67e2222;color:#e67e22}
+.b-dev{background:#2ecc7122;color:#2ecc71}
+.b-doc{background:#f1c40f22;color:#f1c40f}
+.b-audit{background:#e74c3c22;color:#e74c3c}
+.b-agile{background:#1abc9c22;color:#1abc9c}
+.b-boot{background:#3498db22;color:#3498db}
+.b-opt{background:#e91e6322;color:#e91e63}
+.b-agent{background:#ff6b6b22;color:#ff6b6b}
+.b-mcp{background:#a29bfe22;color:#a29bfe}
+.b-gap{background:#636e7222;color:#b2bec3}
+.desc{font-size:13px;color:#aaa;margin-bottom:4px}
+.when{font-size:12px;color:#666;font-style:italic}
+.invoke{font-size:12px;color:#555;margin-top:4px;font-family:'Fira Code',monospace}
+.section-note{font-size:13px;color:#666;margin-bottom:12px;padding:8px 12px;background:#111;border-left:3px solid #00bfff33;border-radius:0 4px 4px 0}
+.priority-tag{font-size:10px;color:#333;background:#00bfff;padding:1px 5px;border-radius:2px;font-weight:700;margin-left:auto}
+.p-high{background:#2ecc71;color:#000}
+.p-med{background:#f39c12;color:#000}
+.p-low{background:#636e72;color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.toc a{color:#00bfff;font-size:13px;text-decoration:none;padding:4px 10px;background:#00bfff11;border-radius:4px;border:1px solid #00bfff22}
+.toc a:hover{background:#00bfff22}
+.divider{height:1px;background:linear-gradient(90deg,transparent,#1a2a3a,transparent);margin:40px 0}
+@media(max-width:700px){.g2,.g3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<h1>Claude Code — Complete Cheatsheet</h1>
+<p class="subtitle">All commands, skills, agents & MCP tools available in Ali's workspace — ordered by priority</p>
+
+<div class="toc">
+<a href="#agents">Agents</a>
+<a href="#core">Core Skills</a>
+<a href="#gsd">GSD Workflow</a>
+<a href="#dev">Development</a>
+<a href="#ai">AI Generation</a>
+<a href="#docs">Documents</a>
+<a href="#audit">Auditing</a>
+<a href="#agile">Agile</a>
+<a href="#bootstrap">Bootstrap</a>
+<a href="#optimize">Optimization</a>
+<a href="#mcp">MCP Tools</a>
+<a href="#gaps">What You Don't Have</a>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="agents">Subagents (Task Tool)</h2>
+<p class="section-note">Invoke via Task tool with <code>subagent_type</code>. These are autonomous agents that handle complex tasks.</p>
+
+<h3>Tier 1 — Use Constantly</h3>
+<div class="grid g2">
+
+<div class="card">
+<div class="card-header"><span class="cmd">general-purpose</span><span class="badge b-agent">Agent</span><span class="priority-tag p-high">HIGH</span></div>
+<div class="desc">Full-capability agent for multi-step coding, searching, and task execution. Has ALL tools.</div>
+<div class="when">When: Complex tasks needing file edits, bash, and multi-step reasoning.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">Explore</span><span class="badge b-agent">Agent</span><span class="priority-tag p-high">HIGH</span></div>
+<div class="desc">Fast read-only codebase exploration. Glob, Grep, Read — no edits.</div>
+<div class="when">When: "Find all API endpoints", "how does auth work?", "where is X defined?"</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">Plan</span><span class="badge b-agent">Agent</span><span class="priority-tag p-high">HIGH</span></div>
+<div class="desc">Software architect — designs implementation plans. Read-only, no edits.</div>
+<div class="when">When: Need a strategy before coding. Identifies files, trade-offs, steps.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-executor</span><span class="badge b-agent">Agent</span><span class="priority-tag p-high">HIGH</span></div>
+<div class="desc">Executes GSD plans with atomic commits, deviation handling, checkpoints.</div>
+<div class="when">When: You have a GSD plan ready and want it built.</div>
+</div>
+
+</div>
+
+<h3>Tier 2 — Use Regularly</h3>
+<div class="grid g2">
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-planner</span><span class="badge b-agent">Agent</span><span class="priority-tag p-med">MED</span></div>
+<div class="desc">Creates executable phase plans with task breakdown and dependency analysis.</div>
+<div class="when">When: Planning a GSD phase before execution.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-debugger</span><span class="badge b-agent">Agent</span><span class="priority-tag p-med">MED</span></div>
+<div class="desc">Scientific-method debugging. Manages sessions, checkpoints, hypotheses.</div>
+<div class="when">When: A bug is hard to isolate and needs structured investigation.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-roadmapper</span><span class="badge b-agent">Agent</span><span class="priority-tag p-med">MED</span></div>
+<div class="desc">Creates project roadmaps with phases, requirement mapping, success criteria.</div>
+<div class="when">When: Starting a new project from scratch.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-verifier</span><span class="badge b-agent">Agent</span><span class="priority-tag p-med">MED</span></div>
+<div class="desc">Goal-backward verification — checks if codebase delivers what phase promised.</div>
+<div class="when">When: Phase is "done" and you want to verify it actually works.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-phase-researcher</span><span class="badge b-agent">Agent</span><span class="priority-tag p-med">MED</span></div>
+<div class="desc">Deep research on how to implement a phase. Produces RESEARCH.md.</div>
+<div class="when">When: Before planning a phase, need to understand the approach.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-codebase-mapper</span><span class="badge b-agent">Agent</span><span class="priority-tag p-med">MED</span></div>
+<div class="desc">Explores codebase and writes structured analysis (tech, arch, quality, concerns).</div>
+<div class="when">When: Need a full map of a project's architecture or tech stack.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-project-researcher</span><span class="badge b-agent">Agent</span><span class="priority-tag p-med">MED</span></div>
+<div class="desc">Domain ecosystem research before roadmap creation.</div>
+<div class="when">When: Starting a new project, need competitive/tech landscape.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">claude-code-guide</span><span class="badge b-agent">Agent</span><span class="priority-tag p-med">MED</span></div>
+<div class="desc">Answers questions about Claude Code features, hooks, MCP, SDK, API.</div>
+<div class="when">When: "Can Claude Code do X?", "How do I set up hooks?"</div>
+</div>
+
+</div>
+
+<h3>Tier 3 — Specialized Use</h3>
+<div class="grid g2">
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-ui-researcher</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Produces UI-SPEC.md design contracts for frontend phases.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-ui-auditor</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Retroactive 6-pillar visual audit of implemented frontend. Scored report.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-plan-checker</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Goal-backward analysis of plan quality before execution.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-integration-checker</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Cross-phase integration & E2E flow verification.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-nyquist-auditor</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Fills test coverage gaps for phase requirements.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-assumptions-analyzer</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Structured assumption analysis with evidence from codebase.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-advisor-researcher</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Researches gray-area decisions, returns comparison tables.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-research-synthesizer</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Synthesizes outputs from parallel researcher agents into SUMMARY.md.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-ui-checker</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Validates UI-SPEC.md with BLOCK/FLAG/PASS verdicts.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">gsd-user-profiler</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Analyzes session messages to produce a developer behavior profile.</div>
+</div>
+
+</div>
+
+<h3>Tier 4 — Research Validation (rv-*)</h3>
+<div class="grid g2">
+
+<div class="card">
+<div class="card-header"><span class="cmd">rv-risk-assessor</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Quantifies plan viability, estimates rework cost, identifies cascading failures.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">rv-master-synthesizer</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Cross-validates all research outputs → GROUND-TRUTH-REPORT.md.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">rv-dependency-validator</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Verifies every library/API/service is alive, accessible, suitable.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">rv-architecture-researcher</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Design patterns, integration approaches, scalability feasibility.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">rv-model-researcher</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">ML models, benchmarks, SOTA alternatives, license compliance.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">rv-infra-researcher</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Cloud services, deployment platforms, deprecation, pricing.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">rv-ecosystem-researcher</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Competitor implementations, industry standards, market context.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">rv-dependency-researcher</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Library health, breaking changes, version compatibility.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">rv-assumption-auditor</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Maps every assumption to evidence. VALID/INVALID/UNVERIFIED.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">statusline-setup</span><span class="badge b-agent">Agent</span></div>
+<div class="desc">Configure the Claude Code status line setting.</div>
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="core">Core & Workflow Skills</h2>
+<p class="section-note">Invoke with <code>/skill-name</code> in chat. These are your most-used daily drivers.</p>
+
+<div class="grid g2">
+
+<div class="card">
+<div class="card-header"><span class="cmd">/commit-work</span><span class="badge b-core">Core</span><span class="priority-tag p-high">HIGH</span></div>
+<div class="desc">Smart git commit with conventional format, staging, and message generation.</div>
+<div class="when">When: After completing any feature or fix. Use constantly.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">/web-search</span><span class="badge b-core">Core</span><span class="priority-tag p-high">HIGH</span></div>
+<div class="desc">Search the web for current information, docs, solutions.</div>
+<div class="when">When: Need up-to-date info, library docs, error solutions.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">/systematic-debugging</span><span class="badge b-core">Core</span><span class="priority-tag p-high">HIGH</span></div>
+<div class="desc">Structured debugging methodology — hypothesis, test, isolate.</div>
+<div class="when">When: Bug isn't obvious, need a methodical approach.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">/brainstorming</span><span class="badge b-core">Core</span><span class="priority-tag p-high">HIGH</span></div>
+<div class="desc">Generate ideas, explore options, creative problem solving.</div>
+<div class="when">When: Need ideas for features, names, approaches, designs.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">/session-handoff</span><span class="badge b-core">Core</span><span class="priority-tag p-high">HIGH</span></div>
+<div class="desc">Create a handoff document for continuing work in next session.</div>
+<div class="when">When: Ending a long session, want to resume later.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">/find-skills</span><span class="badge b-core">Core</span><span class="priority-tag p-high">HIGH</span></div>
+<div class="desc">Search for available skills by keyword or category.</div>
+<div class="when">When: Not sure which skill to use for a task.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">/skill-creator</span><span class="badge b-core">Core</span><span class="priority-tag p-med">MED</span></div>
+<div class="desc">Create new custom skills from scratch.</div>
+<div class="when">When: Want to add a reusable workflow or command.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">/prompt-engineering</span><span class="badge b-core">Core</span><span class="priority-tag p-med">MED</span></div>
+<div class="desc">Craft and optimize prompts for AI models.</div>
+<div class="when">When: Building AI features, need better prompt design.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">/writing-clearly-and-concisely</span><span class="badge b-core">Core</span><span class="priority-tag p-low">LOW</span></div>
+<div class="desc">Improve writing clarity and conciseness.</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="cmd">/humanizer</span><span class="badge b-core">Core</span><span class="priority-tag p-low">LOW</span></div>
+<div class="desc">Make AI-generated text sound more natural/human.</div>
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="gsd">GSD Workflow (Get Stuff Done)</h2>
+<p class="section-note">Full project lifecycle management. Invoke with <code>/gsd:command</code>.</p>
+
+<h3>Project Setup</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/gsd:new-project</span><span class="badge b-gsd">GSD</span><span class="priority-tag p-high">HIGH</span></div><div class="desc">Start a brand new project with research + roadmap.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:new-milestone</span><span class="badge b-gsd">GSD</span></div><div class="desc">Add a new milestone to existing project.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:new-workspace</span><span class="badge b-gsd">GSD</span></div><div class="desc">Create a new GSD workspace.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:list-workspaces</span><span class="badge b-gsd">GSD</span></div><div class="desc">List all GSD workspaces.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:remove-workspace</span><span class="badge b-gsd">GSD</span></div><div class="desc">Remove a workspace.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:map-codebase</span><span class="badge b-gsd">GSD</span></div><div class="desc">Map codebase architecture and structure.</div></div>
+</div>
+
+<h3>Planning & Phases</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/gsd:plan-phase</span><span class="badge b-gsd">GSD</span><span class="priority-tag p-high">HIGH</span></div><div class="desc">Plan a specific phase with tasks and dependencies.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:add-phase</span><span class="badge b-gsd">GSD</span></div><div class="desc">Add a new phase to a milestone.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:insert-phase</span><span class="badge b-gsd">GSD</span></div><div class="desc">Insert a phase at a specific position.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:remove-phase</span><span class="badge b-gsd">GSD</span></div><div class="desc">Remove a phase from a milestone.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:discuss-phase</span><span class="badge b-gsd">GSD</span></div><div class="desc">Discuss assumptions and gray areas before planning.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:list-phase-assumptions</span><span class="badge b-gsd">GSD</span></div><div class="desc">List assumptions for a phase.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:research-phase</span><span class="badge b-gsd">GSD</span></div><div class="desc">Deep research before planning a phase.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:plan-milestone-gaps</span><span class="badge b-gsd">GSD</span></div><div class="desc">Identify gaps in milestone planning.</div></div>
+</div>
+
+<h3>Execution & Verification</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/gsd:execute-phase</span><span class="badge b-gsd">GSD</span><span class="priority-tag p-high">HIGH</span></div><div class="desc">Execute a planned phase with atomic commits.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:do</span><span class="badge b-gsd">GSD</span><span class="priority-tag p-high">HIGH</span></div><div class="desc">Quick task execution without full phase ceremony.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:quick</span><span class="badge b-gsd">GSD</span></div><div class="desc">Rapid single-task execution.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:autonomous</span><span class="badge b-gsd">GSD</span></div><div class="desc">Fully autonomous execution mode.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:verify-work</span><span class="badge b-gsd">GSD</span><span class="priority-tag p-med">MED</span></div><div class="desc">Verify completed work against goals.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:validate-phase</span><span class="badge b-gsd">GSD</span></div><div class="desc">Validate phase completion.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:debug</span><span class="badge b-gsd">GSD</span></div><div class="desc">Structured debugging session.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:add-tests</span><span class="badge b-gsd">GSD</span></div><div class="desc">Add tests for a phase.</div></div>
+</div>
+
+<h3>Tracking & Management</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/gsd:progress</span><span class="badge b-gsd">GSD</span></div><div class="desc">View project progress dashboard.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:stats</span><span class="badge b-gsd">GSD</span></div><div class="desc">Project statistics.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:health</span><span class="badge b-gsd">GSD</span></div><div class="desc">Health check on project state.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:update</span><span class="badge b-gsd">GSD</span></div><div class="desc">Update project status.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:note</span><span class="badge b-gsd">GSD</span></div><div class="desc">Add a note to the project.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:next</span><span class="badge b-gsd">GSD</span></div><div class="desc">What should I work on next?</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:resume-work</span><span class="badge b-gsd">GSD</span></div><div class="desc">Resume where you left off.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:pause-work</span><span class="badge b-gsd">GSD</span></div><div class="desc">Pause current work with state saved.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:thread</span><span class="badge b-gsd">GSD</span></div><div class="desc">Thread management.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:workstreams</span><span class="badge b-gsd">GSD</span></div><div class="desc">Manage parallel workstreams.</div></div>
+</div>
+
+<h3>Reviews & Auditing</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/gsd:review</span><span class="badge b-gsd">GSD</span></div><div class="desc">Code review session.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:ui-review</span><span class="badge b-gsd">GSD</span></div><div class="desc">Visual UI audit of implemented code.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:ui-phase</span><span class="badge b-gsd">GSD</span></div><div class="desc">UI design spec phase.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:audit-milestone</span><span class="badge b-gsd">GSD</span></div><div class="desc">Audit a completed milestone.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:audit-uat</span><span class="badge b-gsd">GSD</span></div><div class="desc">User acceptance testing audit.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:forensics</span><span class="badge b-gsd">GSD</span></div><div class="desc">Project forensics — deep investigation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:check-todos</span><span class="badge b-gsd">GSD</span></div><div class="desc">Check TODO items in codebase.</div></div>
+</div>
+
+<h3>Backlog & Milestones</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/gsd:add-backlog</span><span class="badge b-gsd">GSD</span></div><div class="desc">Add item to project backlog.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:review-backlog</span><span class="badge b-gsd">GSD</span></div><div class="desc">Review and prioritize backlog.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:add-todo</span><span class="badge b-gsd">GSD</span></div><div class="desc">Add a quick TODO item.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:complete-milestone</span><span class="badge b-gsd">GSD</span></div><div class="desc">Mark a milestone complete.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:milestone-summary</span><span class="badge b-gsd">GSD</span></div><div class="desc">Summary of milestone status.</div></div>
+</div>
+
+<h3>Misc GSD</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/gsd:ship</span><span class="badge b-gsd">GSD</span></div><div class="desc">Ship/deploy the project.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:pr-branch</span><span class="badge b-gsd">GSD</span></div><div class="desc">Create PR branch.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:fast</span><span class="badge b-gsd">GSD</span></div><div class="desc">Fast mode execution.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:cleanup</span><span class="badge b-gsd">GSD</span></div><div class="desc">Cleanup project artifacts.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:settings</span><span class="badge b-gsd">GSD</span></div><div class="desc">GSD settings management.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:set-profile</span><span class="badge b-gsd">GSD</span></div><div class="desc">Set developer profile.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:profile-user</span><span class="badge b-gsd">GSD</span></div><div class="desc">Analyze developer profile.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:session-report</span><span class="badge b-gsd">GSD</span></div><div class="desc">Generate session report.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:manager</span><span class="badge b-gsd">GSD</span></div><div class="desc">GSD project manager mode.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:plant-seed</span><span class="badge b-gsd">GSD</span></div><div class="desc">Plant a seed idea for future work.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:reapply-patches</span><span class="badge b-gsd">GSD</span></div><div class="desc">Reapply saved patches.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:join-discord</span><span class="badge b-gsd">GSD</span></div><div class="desc">Join GSD community.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gsd:help</span><span class="badge b-gsd">GSD</span></div><div class="desc">GSD help and docs.</div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="dev">Development Skills</h2>
+
+<h3>Frontend</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/react-dev</span><span class="badge b-dev">Dev</span><span class="priority-tag p-high">HIGH</span></div><div class="desc">React development patterns and best practices.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/nextjs-app-router-patterns</span><span class="badge b-dev">Dev</span></div><div class="desc">Next.js App Router patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/react-state-management</span><span class="badge b-dev">Dev</span></div><div class="desc">State management patterns (Redux, Context, Zustand).</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/react-useeffect</span><span class="badge b-dev">Dev</span></div><div class="desc">useEffect best practices and pitfalls.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/tailwind-design-system</span><span class="badge b-dev">Dev</span></div><div class="desc">Tailwind CSS design system setup.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/responsive-design</span><span class="badge b-dev">Dev</span></div><div class="desc">Responsive design patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/frontend-design</span><span class="badge b-dev">Dev</span></div><div class="desc">Frontend design implementation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/mui</span><span class="badge b-dev">Dev</span></div><div class="desc">Material UI patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/design-system-patterns</span><span class="badge b-dev">Dev</span></div><div class="desc">Design system architecture.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/design-system-starter</span><span class="badge b-dev">Dev</span></div><div class="desc">Bootstrap a design system from scratch.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/angular-migration</span><span class="badge b-dev">Dev</span></div><div class="desc">Angular migration patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/react-modernization</span><span class="badge b-dev">Dev</span></div><div class="desc">Modernize legacy React codebases.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/web-component-design</span><span class="badge b-dev">Dev</span></div><div class="desc">Web components patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/form-cro</span><span class="badge b-dev">Dev</span></div><div class="desc">Form conversion rate optimization.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/interaction-design</span><span class="badge b-dev">Dev</span></div><div class="desc">Interaction design patterns.</div></div>
+</div>
+
+<h3>Backend & APIs</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/api-design-principles</span><span class="badge b-dev">Dev</span></div><div class="desc">RESTful API design best practices.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/fastapi-templates</span><span class="badge b-dev">Dev</span></div><div class="desc">FastAPI project templates.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/nodejs-backend-patterns</span><span class="badge b-dev">Dev</span></div><div class="desc">Node.js backend patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/supabase-postgres-best-practices</span><span class="badge b-dev">Dev</span></div><div class="desc">Supabase + Postgres patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/openapi-spec-generation</span><span class="badge b-dev">Dev</span></div><div class="desc">Generate OpenAPI specs.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/openapi-to-typescript</span><span class="badge b-dev">Dev</span></div><div class="desc">OpenAPI to TypeScript types.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/database-schema-designer</span><span class="badge b-dev">Dev</span></div><div class="desc">Design database schemas.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/database-migration</span><span class="badge b-dev">Dev</span></div><div class="desc">Database migration patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/postgresql-table-design</span><span class="badge b-dev">Dev</span></div><div class="desc">PostgreSQL table design patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/stripe-integration</span><span class="badge b-dev">Dev</span></div><div class="desc">Stripe payment integration.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/paypal-integration</span><span class="badge b-dev">Dev</span></div><div class="desc">PayPal payment integration.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/auth-implementation-patterns</span><span class="badge b-dev">Dev</span></div><div class="desc">Authentication implementation patterns.</div></div>
+</div>
+
+<h3>Python</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/python-design-patterns</span><span class="badge b-dev">Dev</span></div><div class="desc">Python design patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/python-testing-patterns</span><span class="badge b-dev">Dev</span></div><div class="desc">Python testing best practices.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/python-project-structure</span><span class="badge b-dev">Dev</span></div><div class="desc">Python project layout.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/python-error-handling</span><span class="badge b-dev">Dev</span></div><div class="desc">Error handling patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/python-performance-optimization</span><span class="badge b-dev">Dev</span></div><div class="desc">Performance optimization.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/python-type-safety</span><span class="badge b-dev">Dev</span></div><div class="desc">Type hints and safety.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/python-anti-patterns</span><span class="badge b-dev">Dev</span></div><div class="desc">Common anti-patterns to avoid.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/async-python-patterns</span><span class="badge b-dev">Dev</span></div><div class="desc">Async/await patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/python-executor</span><span class="badge b-dev">Dev</span></div><div class="desc">Execute Python code.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/uv-package-manager</span><span class="badge b-dev">Dev</span></div><div class="desc">UV package manager usage.</div></div>
+</div>
+
+<h3>TypeScript & JS</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/typescript-advanced-types</span><span class="badge b-dev">Dev</span></div><div class="desc">Advanced TypeScript type patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/modern-javascript-patterns</span><span class="badge b-dev">Dev</span></div><div class="desc">Modern ES2020+ patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/javascript-testing-patterns</span><span class="badge b-dev">Dev</span></div><div class="desc">JS/TS testing patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/error-handling-patterns</span><span class="badge b-dev">Dev</span></div><div class="desc">Error handling patterns.</div></div>
+</div>
+
+<h3>Git & DevOps</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/git-advanced-workflows</span><span class="badge b-dev">Dev</span></div><div class="desc">Advanced git workflows (rebase, cherry-pick, bisect).</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/github-actions-templates</span><span class="badge b-dev">Dev</span></div><div class="desc">GitHub Actions CI/CD templates.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/deployment-pipeline-design</span><span class="badge b-dev">Dev</span></div><div class="desc">Deployment pipeline architecture.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gitops-workflow</span><span class="badge b-dev">Dev</span></div><div class="desc">GitOps workflow patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/secrets-management</span><span class="badge b-dev">Dev</span></div><div class="desc">Secrets management best practices.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/dependency-updater</span><span class="badge b-dev">Dev</span></div><div class="desc">Update project dependencies.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/dependency-upgrade</span><span class="badge b-dev">Dev</span></div><div class="desc">Major dependency upgrades.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/changelog-automation</span><span class="badge b-dev">Dev</span></div><div class="desc">Automate changelog generation.</div></div>
+</div>
+
+<h3>Testing</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/test-driven-development</span><span class="badge b-dev">Dev</span></div><div class="desc">TDD methodology.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/e2e-testing-patterns</span><span class="badge b-dev">Dev</span></div><div class="desc">End-to-end testing patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/webapp-testing</span><span class="badge b-dev">Dev</span></div><div class="desc">Web application testing.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/qa-test-planner</span><span class="badge b-dev">Dev</span></div><div class="desc">QA test plan creation.</div></div>
+</div>
+
+<h3>Architecture</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/architecture-patterns</span><span class="badge b-dev">Dev</span></div><div class="desc">Software architecture patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/architecture-decision-records</span><span class="badge b-dev">Dev</span></div><div class="desc">ADR templates and patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/microservices-patterns</span><span class="badge b-dev">Dev</span></div><div class="desc">Microservices architecture.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/monorepo-management</span><span class="badge b-dev">Dev</span></div><div class="desc">Monorepo management.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/cqrs-implementation</span><span class="badge b-dev">Dev</span></div><div class="desc">CQRS pattern implementation.</div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="ai">AI & Content Generation Skills</h2>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/ai-image-generation</span><span class="badge b-ai">AI</span><span class="priority-tag p-high">HIGH</span></div><div class="desc">Generate images using AI models.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/ai-video-generation</span><span class="badge b-ai">AI</span></div><div class="desc">Generate videos with AI.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/ai-voice-cloning</span><span class="badge b-ai">AI</span></div><div class="desc">Clone and generate voices.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/ai-music-generation</span><span class="badge b-ai">AI</span></div><div class="desc">Generate music with AI.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/ai-avatar-video</span><span class="badge b-ai">AI</span></div><div class="desc">AI avatar video creation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/ai-content-pipeline</span><span class="badge b-ai">AI</span></div><div class="desc">End-to-end content pipeline.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/ai-social-media-content</span><span class="badge b-ai">AI</span></div><div class="desc">Social media content generation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/ai-product-photography</span><span class="badge b-ai">AI</span></div><div class="desc">AI product photography.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/ai-marketing-videos</span><span class="badge b-ai">AI</span></div><div class="desc">Marketing video creation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/ai-podcast-creation</span><span class="badge b-ai">AI</span></div><div class="desc">AI podcast generation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/ai-rag-pipeline</span><span class="badge b-ai">AI</span></div><div class="desc">RAG pipeline implementation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/ai-automation-workflows</span><span class="badge b-ai">AI</span></div><div class="desc">AI workflow automation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/flux-image</span><span class="badge b-ai">AI</span></div><div class="desc">Flux image generation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/google-veo</span><span class="badge b-ai">AI</span></div><div class="desc">Google Veo video generation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/background-removal</span><span class="badge b-ai">AI</span></div><div class="desc">Remove image backgrounds.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/image-upscaling</span><span class="badge b-ai">AI</span></div><div class="desc">Upscale images with AI.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/speech-to-text</span><span class="badge b-ai">AI</span></div><div class="desc">Convert speech to text.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/text-to-speech</span><span class="badge b-ai">AI</span></div><div class="desc">Convert text to speech.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/notebooklm</span><span class="badge b-ai">AI</span></div><div class="desc">NotebookLM integration.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gemini</span><span class="badge b-ai">AI</span></div><div class="desc">Gemini model usage.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/perplexity</span><span class="badge b-ai">AI</span></div><div class="desc">Perplexity AI integration.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/inference-sh</span><span class="badge b-ai">AI</span></div><div class="desc">Inference.sh usage.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/llm-models</span><span class="badge b-ai">AI</span></div><div class="desc">LLM model comparison and selection.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/llm-evaluation</span><span class="badge b-ai">AI</span></div><div class="desc">LLM evaluation frameworks.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/langchain-architecture</span><span class="badge b-ai">AI</span></div><div class="desc">LangChain architecture patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/rag-implementation</span><span class="badge b-ai">AI</span></div><div class="desc">RAG implementation guide.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/embedding-strategies</span><span class="badge b-ai">AI</span></div><div class="desc">Embedding strategies.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/prompt-engineering-patterns</span><span class="badge b-ai">AI</span></div><div class="desc">Prompt engineering patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/video-prompting-guide</span><span class="badge b-ai">AI</span></div><div class="desc">Video generation prompting.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/similarity-search-patterns</span><span class="badge b-ai">AI</span></div><div class="desc">Vector similarity search.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/vector-index-tuning</span><span class="badge b-ai">AI</span></div><div class="desc">Vector index optimization.</div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="docs">Document & Visual Creation</h2>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/pdf</span><span class="badge b-doc">Doc</span><span class="priority-tag p-high">HIGH</span></div><div class="desc">Generate PDF documents.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/docx</span><span class="badge b-doc">Doc</span></div><div class="desc">Generate Word documents.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/pptx</span><span class="badge b-doc">Doc</span></div><div class="desc">Generate PowerPoint presentations.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/xlsx</span><span class="badge b-doc">Doc</span></div><div class="desc">Generate Excel spreadsheets.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/mermaid-diagrams</span><span class="badge b-doc">Doc</span></div><div class="desc">Generate Mermaid diagrams.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/draw-io</span><span class="badge b-doc">Doc</span></div><div class="desc">Create Draw.io diagrams.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/excalidraw</span><span class="badge b-doc">Doc</span></div><div class="desc">Create Excalidraw diagrams.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/web-artifacts-builder</span><span class="badge b-doc">Doc</span></div><div class="desc">Build interactive web artifacts.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/canvas-design</span><span class="badge b-doc">Doc</span></div><div class="desc">HTML Canvas design.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/marp-slide</span><span class="badge b-doc">Doc</span></div><div class="desc">Create Marp slide decks.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/c4-architecture</span><span class="badge b-doc">Doc</span></div><div class="desc">C4 architecture diagrams.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/algorithmic-art</span><span class="badge b-doc">Doc</span></div><div class="desc">Algorithmic art generation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/remotion-best-practices</span><span class="badge b-doc">Doc</span></div><div class="desc">Remotion video framework patterns.</div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="marketing">Marketing, SEO & Business</h2>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/seo-audit</span><span class="badge b-dev">Mkt</span></div><div class="desc">SEO audit and recommendations.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/schema-markup</span><span class="badge b-dev">Mkt</span></div><div class="desc">Schema.org markup generation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/programmatic-seo</span><span class="badge b-dev">Mkt</span></div><div class="desc">Programmatic SEO strategies.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/content-strategy</span><span class="badge b-dev">Mkt</span></div><div class="desc">Content strategy planning.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/copywriting</span><span class="badge b-dev">Mkt</span></div><div class="desc">Marketing copy creation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/copy-editing</span><span class="badge b-dev">Mkt</span></div><div class="desc">Edit and improve copy.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/email-sequence</span><span class="badge b-dev">Mkt</span></div><div class="desc">Email sequence creation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/social-content</span><span class="badge b-dev">Mkt</span></div><div class="desc">Social media content.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/paid-ads</span><span class="badge b-dev">Mkt</span></div><div class="desc">Paid advertising setup.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/competitive-landscape</span><span class="badge b-dev">Mkt</span></div><div class="desc">Competitive analysis.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/market-sizing-analysis</span><span class="badge b-dev">Mkt</span></div><div class="desc">Market sizing (TAM/SAM/SOM).</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/pricing-strategy</span><span class="badge b-dev">Mkt</span></div><div class="desc">Pricing strategy design.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/launch-strategy</span><span class="badge b-dev">Mkt</span></div><div class="desc">Product launch strategy.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/brand-guidelines</span><span class="badge b-dev">Mkt</span></div><div class="desc">Brand guideline creation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/domain-name-brainstormer</span><span class="badge b-dev">Mkt</span></div><div class="desc">Domain name brainstorming.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/startup-financial-modeling</span><span class="badge b-dev">Mkt</span></div><div class="desc">Financial modeling for startups.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/startup-metrics-framework</span><span class="badge b-dev">Mkt</span></div><div class="desc">Startup metrics (MRR, churn, LTV).</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/referral-program</span><span class="badge b-dev">Mkt</span></div><div class="desc">Referral program design.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/free-tool-strategy</span><span class="badge b-dev">Mkt</span></div><div class="desc">Free tool lead-gen strategy.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/twitter-automation</span><span class="badge b-dev">Mkt</span></div><div class="desc">Twitter/X automation.</div></div>
+</div>
+
+<h3>CRO (Conversion Rate Optimization)</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/page-cro</span><span class="badge b-dev">CRO</span></div><div class="desc">Page-level CRO analysis.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/signup-flow-cro</span><span class="badge b-dev">CRO</span></div><div class="desc">Signup flow optimization.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/onboarding-cro</span><span class="badge b-dev">CRO</span></div><div class="desc">Onboarding flow CRO.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/paywall-upgrade-cro</span><span class="badge b-dev">CRO</span></div><div class="desc">Paywall/upgrade CRO.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/popup-cro</span><span class="badge b-dev">CRO</span></div><div class="desc">Popup CRO optimization.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/ab-test-setup</span><span class="badge b-dev">CRO</span></div><div class="desc">A/B test setup and analysis.</div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="audit">Codebase Audit Suite</h2>
+<p class="section-note">Deep automated audits. Invoke with <code>/codebase-audit-suite:ln-XXX-name</code>.</p>
+
+<h3>Documentation Audits (610s)</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">:ln-610-docs-auditor</span><span class="badge b-audit">Audit</span></div><div class="desc">Overall documentation quality.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-611-docs-structure-auditor</span><span class="badge b-audit">Audit</span></div><div class="desc">Documentation structure.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-612-semantic-content-auditor</span><span class="badge b-audit">Audit</span></div><div class="desc">Semantic content quality.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-613-code-comments-auditor</span><span class="badge b-audit">Audit</span></div><div class="desc">Code comment quality.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-614-docs-fact-checker</span><span class="badge b-audit">Audit</span></div><div class="desc">Docs accuracy vs code.</div></div>
+</div>
+
+<h3>Code Quality Audits (620s)</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">:ln-620-codebase-auditor</span><span class="badge b-audit">Audit</span></div><div class="desc">Overall codebase audit.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-621-security-auditor</span><span class="badge b-audit">Audit</span></div><div class="desc">Security vulnerability scan.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-622-build-auditor</span><span class="badge b-audit">Audit</span></div><div class="desc">Build system audit.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-623-code-principles-auditor</span><span class="badge b-audit">Audit</span></div><div class="desc">SOLID/DRY/KISS compliance.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-624-code-quality-auditor</span><span class="badge b-audit">Audit</span></div><div class="desc">Code quality metrics.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-625-dependencies-auditor</span><span class="badge b-audit">Audit</span></div><div class="desc">Dependency health audit.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-626-dead-code-auditor</span><span class="badge b-audit">Audit</span></div><div class="desc">Dead code detection.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-627-observability-auditor</span><span class="badge b-audit">Audit</span></div><div class="desc">Logging/monitoring audit.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-628-concurrency-auditor</span><span class="badge b-audit">Audit</span></div><div class="desc">Concurrency/race condition audit.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-629-lifecycle-auditor</span><span class="badge b-audit">Audit</span></div><div class="desc">Resource lifecycle audit.</div></div>
+</div>
+
+<h3>Test Audits (630s)</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">:ln-630-test-auditor</span><span class="badge b-audit">Audit</span></div><div class="desc">Overall test suite audit.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-631-test-business-logic</span><span class="badge b-audit">Audit</span></div><div class="desc">Business logic test coverage.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-632-test-e2e-priority</span><span class="badge b-audit">Audit</span></div><div class="desc">E2E test prioritization.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-633-test-value</span><span class="badge b-audit">Audit</span></div><div class="desc">Test value assessment.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-634-test-coverage</span><span class="badge b-audit">Audit</span></div><div class="desc">Test coverage analysis.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-635-test-isolation</span><span class="badge b-audit">Audit</span></div><div class="desc">Test isolation audit.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-636-manual-test</span><span class="badge b-audit">Audit</span></div><div class="desc">Manual test plan audit.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-637-test-structure</span><span class="badge b-audit">Audit</span></div><div class="desc">Test structure and naming.</div></div>
+</div>
+
+<h3>Architecture Audits (640s)</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">:ln-640-pattern-evolution</span><span class="badge b-audit">Audit</span></div><div class="desc">Pattern evolution tracking.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-641-pattern-analyzer</span><span class="badge b-audit">Audit</span></div><div class="desc">Design pattern analysis.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-642-layer-boundary</span><span class="badge b-audit">Audit</span></div><div class="desc">Layer boundary audit.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-643-api-contract</span><span class="badge b-audit">Audit</span></div><div class="desc">API contract validation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-644-dependency-graph</span><span class="badge b-audit">Audit</span></div><div class="desc">Dependency graph analysis.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-645-open-source-replacer</span><span class="badge b-audit">Audit</span></div><div class="desc">Find OSS replacements.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-646-project-structure</span><span class="badge b-audit">Audit</span></div><div class="desc">Project structure audit.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-647-env-config</span><span class="badge b-audit">Audit</span></div><div class="desc">Environment config audit.</div></div>
+</div>
+
+<h3>Performance Audits (650s)</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">:ln-650-persistence-performance</span><span class="badge b-audit">Audit</span></div><div class="desc">DB persistence performance.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-651-query-efficiency</span><span class="badge b-audit">Audit</span></div><div class="desc">Query efficiency audit.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-652-transaction-correctness</span><span class="badge b-audit">Audit</span></div><div class="desc">Transaction correctness.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-653-runtime-performance</span><span class="badge b-audit">Audit</span></div><div class="desc">Runtime performance.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-654-resource-lifecycle</span><span class="badge b-audit">Audit</span></div><div class="desc">Resource lifecycle management.</div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="agile">Agile Workflow Suite</h2>
+<p class="section-note">Full agile methodology. Invoke with <code>/agile-workflow:ln-XXX-name</code>.</p>
+
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">:ln-201-opportunity-discoverer</span><span class="badge b-agile">Agile</span></div><div class="desc">Discover feature opportunities.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-210-epic-coordinator</span><span class="badge b-agile">Agile</span></div><div class="desc">Epic-level coordination.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-220-story-coordinator</span><span class="badge b-agile">Agile</span></div><div class="desc">Story coordination.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-221-story-creator</span><span class="badge b-agile">Agile</span></div><div class="desc">Create user stories.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-300-task-coordinator</span><span class="badge b-agile">Agile</span></div><div class="desc">Task-level coordination.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-301-task-creator</span><span class="badge b-agile">Agile</span></div><div class="desc">Create tasks from stories.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-400-story-executor</span><span class="badge b-agile">Agile</span></div><div class="desc">Execute user stories.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-401-task-executor</span><span class="badge b-agile">Agile</span></div><div class="desc">Execute individual tasks.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-402-task-reviewer</span><span class="badge b-agile">Agile</span></div><div class="desc">Review completed tasks.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-500-story-quality-gate</span><span class="badge b-agile">Agile</span></div><div class="desc">Story quality gate check.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-510-quality-coordinator</span><span class="badge b-agile">Agile</span></div><div class="desc">Quality coordination.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-520-test-planner</span><span class="badge b-agile">Agile</span></div><div class="desc">Test planning from stories.</div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="bootstrap">Project Bootstrap Suite</h2>
+<p class="section-note">Scaffold new projects. Invoke with <code>/project-bootstrap:ln-XXX-name</code>.</p>
+
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">:ln-720-structure-migrator</span><span class="badge b-boot">Boot</span></div><div class="desc">Migrate project structure.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-721-frontend-restructure</span><span class="badge b-boot">Boot</span></div><div class="desc">Frontend restructuring.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-722-backend-generator</span><span class="badge b-boot">Boot</span></div><div class="desc">Generate backend scaffold.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-723-seed-data-generator</span><span class="badge b-boot">Boot</span></div><div class="desc">Generate seed data.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-730-devops-setup</span><span class="badge b-boot">Boot</span></div><div class="desc">DevOps infrastructure setup.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-731-docker-generator</span><span class="badge b-boot">Boot</span></div><div class="desc">Generate Dockerfiles.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-732-cicd-generator</span><span class="badge b-boot">Boot</span></div><div class="desc">CI/CD pipeline generation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-740-quality-setup</span><span class="badge b-boot">Boot</span></div><div class="desc">Quality tools setup.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-741-linter-configurator</span><span class="badge b-boot">Boot</span></div><div class="desc">Linter configuration.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-742-precommit-setup</span><span class="badge b-boot">Boot</span></div><div class="desc">Pre-commit hooks setup.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-760-security-setup</span><span class="badge b-boot">Boot</span></div><div class="desc">Security tooling setup.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-775-api-docs-generator</span><span class="badge b-boot">Boot</span></div><div class="desc">API docs generation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-780-bootstrap-verifier</span><span class="badge b-boot">Boot</span></div><div class="desc">Verify bootstrap completion.</div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="optimize">Optimization Suite</h2>
+<p class="section-note">Performance optimization. Invoke with <code>/optimization-suite:ln-XXX-name</code>.</p>
+
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">:ln-811-performance-profiler</span><span class="badge b-opt">Opt</span></div><div class="desc">Profile application performance.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-812-optimization-researcher</span><span class="badge b-opt">Opt</span></div><div class="desc">Research optimization strategies.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-813-optimization-plan-validator</span><span class="badge b-opt">Opt</span></div><div class="desc">Validate optimization plans.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-814-optimization-executor</span><span class="badge b-opt">Opt</span></div><div class="desc">Execute optimizations.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-821-npm-upgrader</span><span class="badge b-opt">Opt</span></div><div class="desc">Upgrade npm dependencies.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-823-pip-upgrader</span><span class="badge b-opt">Opt</span></div><div class="desc">Upgrade pip dependencies.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-831-oss-replacer</span><span class="badge b-opt">Opt</span></div><div class="desc">Replace with OSS alternatives.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-832-bundle-optimizer</span><span class="badge b-opt">Opt</span></div><div class="desc">Bundle size optimization.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">:ln-840-benchmark-compare</span><span class="badge b-opt">Opt</span></div><div class="desc">Benchmark comparison.</div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="mcp">MCP Tools (Deferred — Load First)</h2>
+<p class="section-note">Must run <code>ToolSearch</code> before using. These are external integrations.</p>
+
+<h3>Browser Automation</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">playwright</span><span class="badge b-mcp">MCP</span><span class="priority-tag p-high">HIGH</span></div><div class="desc">Full browser automation — navigate, click, fill, screenshot, evaluate JS.</div><div class="when">When: Testing web apps, scraping, browser-based workflows.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">puppeteer-standard</span><span class="badge b-mcp">MCP</span></div><div class="desc">Puppeteer browser automation.</div></div>
+</div>
+
+<h3>Search & Research</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">brave-search</span><span class="badge b-mcp">MCP</span><span class="priority-tag p-high">HIGH</span></div><div class="desc">Web, image, video, news, local search via Brave API.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">reddit</span><span class="badge b-mcp">MCP</span></div><div class="desc">Reddit search, subreddits, submissions, comments.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">youtube-transcript</span><span class="badge b-mcp">MCP</span></div><div class="desc">Get YouTube video transcripts.</div></div>
+</div>
+
+<h3>Knowledge & Memory</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">memory</span><span class="badge b-mcp">MCP</span></div><div class="desc">Knowledge graph — entities, relations, observations. Persistent memory.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">sequential-thinking</span><span class="badge b-mcp">MCP</span></div><div class="desc">Structured sequential reasoning for complex problems.</div></div>
+</div>
+
+<h3>File System</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">filesystem</span><span class="badge b-mcp">MCP</span></div><div class="desc">File operations — read, write, edit, list, search, directory tree.</div></div>
+</div>
+
+<h3>Git & GitHub</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">github</span><span class="badge b-mcp">MCP</span></div><div class="desc">Full git operations — commit, push, pull, branch, merge, rebase, etc.</div></div>
+</div>
+
+<h3>Cloud Platforms</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">Cloudflare</span><span class="badge b-mcp">MCP</span></div><div class="desc">D1 databases, KV namespaces, R2 buckets, Workers.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">Vercel</span><span class="badge b-mcp">MCP</span></div><div class="desc">Deployments, projects, build logs, runtime logs, toolbar threads.</div></div>
+</div>
+
+<h3>Productivity</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">Gmail</span><span class="badge b-mcp">MCP</span></div><div class="desc">Read emails, create drafts, search messages.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">Google Calendar</span><span class="badge b-mcp">MCP</span></div><div class="desc">Events, scheduling, free time finding.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">Box</span><span class="badge b-mcp">MCP</span></div><div class="desc">File management, comments, metadata, collaboration.</div></div>
+</div>
+
+<h3>AI & Design</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">Hugging Face</span><span class="badge b-mcp">MCP</span></div><div class="desc">Model search, paper search, docs, image generation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">antv-charts</span><span class="badge b-mcp">MCP</span></div><div class="desc">27 chart types — bar, line, pie, treemap, sankey, mind map, etc.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">magic (21st.dev)</span><span class="badge b-mcp">MCP</span></div><div class="desc">AI component builder, refiner, inspiration, logo search.</div></div>
+</div>
+
+<h3>Other</h3>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">Jam</span><span class="badge b-mcp">MCP</span></div><div class="desc">Bug reporting — video analysis, console logs, network requests.</div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2>Remaining Skills (Niche / Specialized)</h2>
+<div class="grid g3">
+<div class="card"><div class="card-header"><span class="cmd">/code-review-excellence</span><span class="badge b-dev">Dev</span></div><div class="desc">Code review best practices.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/requesting-code-review</span><span class="badge b-dev">Dev</span></div><div class="desc">How to request code reviews.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/receiving-code-review</span><span class="badge b-dev">Dev</span></div><div class="desc">How to receive code reviews.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/reducing-entropy</span><span class="badge b-dev">Dev</span></div><div class="desc">Reduce codebase entropy.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/naming-analyzer</span><span class="badge b-dev">Dev</span></div><div class="desc">Analyze naming conventions.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/crafting-effective-readmes</span><span class="badge b-doc">Doc</span></div><div class="desc">README best practices.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/data-storytelling</span><span class="badge b-doc">Doc</span></div><div class="desc">Data storytelling techniques.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/analytics-tracking</span><span class="badge b-dev">Dev</span></div><div class="desc">Analytics tracking setup.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/accessibility-compliance</span><span class="badge b-dev">Dev</span></div><div class="desc">Accessibility compliance.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/wcag-audit-patterns</span><span class="badge b-dev">Dev</span></div><div class="desc">WCAG audit patterns.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/screen-reader-testing</span><span class="badge b-dev">Dev</span></div><div class="desc">Screen reader testing.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gdpr-data-handling</span><span class="badge b-dev">Dev</span></div><div class="desc">GDPR compliance.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/pci-compliance</span><span class="badge b-dev">Dev</span></div><div class="desc">PCI compliance.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/mcp-builder</span><span class="badge b-dev">Dev</span></div><div class="desc">Build custom MCP servers.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/plugin-forge</span><span class="badge b-dev">Dev</span></div><div class="desc">Build plugins.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/gepetto</span><span class="badge b-ai">AI</span></div><div class="desc">AI puppet/character animation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/codex</span><span class="badge b-ai">AI</span></div><div class="desc">OpenAI Codex integration.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/jira</span><span class="badge b-dev">Dev</span></div><div class="desc">Jira integration.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/theme-factory</span><span class="badge b-dev">Dev</span></div><div class="desc">Theme generation factory.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/meme-factory</span><span class="badge b-ai">AI</span></div><div class="desc">Meme generation.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/slack-gif-creator</span><span class="badge b-ai">AI</span></div><div class="desc">Create Slack GIFs.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/daily-meeting-update</span><span class="badge b-core">Core</span></div><div class="desc">Generate daily standup update.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/professional-communication</span><span class="badge b-core">Core</span></div><div class="desc">Professional communication templates.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/difficult-workplace-conversations</span><span class="badge b-core">Core</span></div><div class="desc">Handle difficult conversations.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/feedback-mastery</span><span class="badge b-core">Core</span></div><div class="desc">Give/receive feedback effectively.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/marketing-psychology</span><span class="badge b-dev">Mkt</span></div><div class="desc">Marketing psychology tactics.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/game-changing-features</span><span class="badge b-dev">Dev</span></div><div class="desc">Identify game-changing features.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/team-composition-analysis</span><span class="badge b-core">Core</span></div><div class="desc">Analyze team composition.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/product-marketing-context</span><span class="badge b-dev">Mkt</span></div><div class="desc">Product marketing context.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/competitor-alternatives</span><span class="badge b-dev">Mkt</span></div><div class="desc">Competitor alternatives analysis.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/cost-optimization</span><span class="badge b-dev">Dev</span></div><div class="desc">Cost optimization strategies.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/billing-automation</span><span class="badge b-dev">Dev</span></div><div class="desc">Billing automation setup.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/incident-runbook-templates</span><span class="badge b-dev">Dev</span></div><div class="desc">Incident runbook templates.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/postmortem-writing</span><span class="badge b-dev">Dev</span></div><div class="desc">Post-mortem writing.</div></div>
+<div class="card"><div class="card-header"><span class="cmd">/on-call-handoff-patterns</span><span class="badge b-dev">Dev</span></div><div class="desc">On-call handoff patterns.</div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<h2 id="gaps" style="color:#ff6b6b">What You DON'T Have (Gaps)</h2>
+<p class="section-note" style="border-color:#ff6b6b33">Capabilities not currently available as skills, agents, or MCP tools. Consider adding these.</p>
+
+<h3>High Priority Gaps</h3>
+<div class="grid g2">
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">Slack MCP</span><span class="badge b-gap">GAP</span><span class="priority-tag p-high" style="background:#ff6b6b">MISSING</span></div>
+<div class="desc">No Slack integration. Can't read/send messages, manage channels, or automate workflows.</div>
+<div class="when">Fix: Add <code>@anthropic/mcp-server-slack</code> MCP server.</div>
+</div>
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">Linear / Notion MCP</span><span class="badge b-gap">GAP</span><span class="priority-tag p-high" style="background:#ff6b6b">MISSING</span></div>
+<div class="desc">No project management tool integration. No Linear, Notion, or Asana.</div>
+<div class="when">Fix: Add Linear MCP or Notion MCP server.</div>
+</div>
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">Supabase MCP</span><span class="badge b-gap">GAP</span><span class="priority-tag p-high" style="background:#ff6b6b">MISSING</span></div>
+<div class="desc">You use Supabase but have no MCP for it. Can't query/manage DB from Claude directly.</div>
+<div class="when">Fix: Add <code>@supabase/mcp-server-supabase</code>.</div>
+</div>
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">Context7 MCP</span><span class="badge b-gap">GAP</span><span class="priority-tag p-high" style="background:#ff6b6b">MISSING</span></div>
+<div class="desc">Previously removed. Provides up-to-date library documentation.</div>
+<div class="when">Fix: Re-add Context7 MCP server (was removed with dead plugins).</div>
+</div>
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">Exa / Firecrawl MCP</span><span class="badge b-gap">GAP</span><span class="priority-tag p-high" style="background:#ff6b6b">MISSING</span></div>
+<div class="desc">Some GSD agents reference these (exa, firecrawl) but they're not configured.</div>
+<div class="when">Fix: Add Exa search + Firecrawl web scraping MCP servers.</div>
+</div>
+
+</div>
+
+<h3>Medium Priority Gaps</h3>
+<div class="grid g2">
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">Database GUI/Query Tool</span><span class="badge b-gap">GAP</span><span class="priority-tag p-med" style="background:#f39c12">MISSING</span></div>
+<div class="desc">No direct SQL query execution MCP. Would help with Postgres/Supabase work.</div>
+<div class="when">Fix: Add PostgreSQL MCP or use Supabase MCP.</div>
+</div>
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">Figma MCP</span><span class="badge b-gap">GAP</span><span class="priority-tag p-med" style="background:#f39c12">MISSING</span></div>
+<div class="desc">No Figma integration for design-to-code workflows.</div>
+<div class="when">Fix: Add Figma MCP server for design token/component extraction.</div>
+</div>
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">AWS / GCP MCP</span><span class="badge b-gap">GAP</span><span class="priority-tag p-med" style="background:#f39c12">MISSING</span></div>
+<div class="desc">Have Cloudflare + Vercel but no AWS or GCP integration.</div>
+<div class="when">Fix: Add AWS MCP if you use S3, Lambda, etc.</div>
+</div>
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">Stripe MCP</span><span class="badge b-gap">GAP</span><span class="priority-tag p-med" style="background:#f39c12">MISSING</span></div>
+<div class="desc">Have Stripe skill but no Stripe MCP for direct API access.</div>
+<div class="when">Fix: Add Stripe MCP for payment management.</div>
+</div>
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">Google Analytics MCP</span><span class="badge b-gap">GAP</span><span class="priority-tag p-med" style="background:#f39c12">MISSING</span></div>
+<div class="desc">Running Moonlight + ForkFox + Caposeo but can't query analytics data.</div>
+<div class="when">Fix: Add Google Analytics / Search Console MCP.</div>
+</div>
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">Docker MCP</span><span class="badge b-gap">GAP</span><span class="priority-tag p-med" style="background:#f39c12">MISSING</span></div>
+<div class="desc">No Docker container management from Claude.</div>
+<div class="when">Fix: Add Docker MCP server.</div>
+</div>
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">Sentry / Error Tracking MCP</span><span class="badge b-gap">GAP</span><span class="priority-tag p-med" style="background:#f39c12">MISSING</span></div>
+<div class="desc">No error/crash monitoring integration.</div>
+<div class="when">Fix: Add Sentry MCP for production error tracking.</div>
+</div>
+
+</div>
+
+<h3>Nice-to-Have Gaps</h3>
+<div class="grid g2">
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">Obsidian MCP</span><span class="badge b-gap">GAP</span><span class="priority-tag p-low">LOW</span></div>
+<div class="desc">You use Obsidian but manage it via file system. Dedicated MCP could be smoother.</div>
+</div>
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">Spotify / Music MCP</span><span class="badge b-gap">GAP</span><span class="priority-tag p-low">LOW</span></div>
+<div class="desc">No music service integration.</div>
+</div>
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">Todoist / Reminders MCP</span><span class="badge b-gap">GAP</span><span class="priority-tag p-low">LOW</span></div>
+<div class="desc">No personal task/reminder management beyond GSD.</div>
+</div>
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">Twilio / SMS MCP</span><span class="badge b-gap">GAP</span><span class="priority-tag p-low">LOW</span></div>
+<div class="desc">No SMS/phone integration.</div>
+</div>
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">Rust Skill</span><span class="badge b-gap">GAP</span><span class="priority-tag p-low">LOW</span></div>
+<div class="desc">Have <code>/rust-async-patterns</code> but no general Rust development skill.</div>
+</div>
+
+<div class="card" style="border-color:#ff6b6b33">
+<div class="card-header"><span class="cmd">Mobile Dev Skill (Flutter)</span><span class="badge b-gap">GAP</span><span class="priority-tag p-low">LOW</span></div>
+<div class="desc">Have React Native but no Flutter/Dart skills.</div>
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+<div style="text-align:center;padding:24px;color:#555;font-size:13px">
+<p>Generated 2026-04-01 &mdash; <strong>~270+ skills</strong> &bull; <strong>31 agent types</strong> &bull; <strong>10+ MCP servers</strong> &bull; <strong>90+ MCP tools</strong></p>
+<p style="color:#333;margin-top:8px">Open in browser for best experience. Press Ctrl+F to search.</p>
+</div>
+
+</body>
+</html>
